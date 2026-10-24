@@ -1,0 +1,620 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlowTrack | Delivery Operations Dashboard</title>
+
+<style>
+:root {
+  --green: #18362f;
+  --cream: #fff4e5;
+  --coral: #ff9e78;
+  --lime: #d5ec9b;
+  --muted: #64756e;
+  --line: #dce5df;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f7f3;
+  color: var(--green);
+}
+
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+
+header {
+  background: var(--green);
+  color: white;
+  padding: 24px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+header h1 { margin: 0; font-size: 28px; }
+header small { color: var(--lime); }
+
+main {
+  max-width: 1300px;
+  margin: auto;
+  padding: 32px 5%;
+}
+
+.lead { color: var(--muted); line-height: 1.6; }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin: 25px 0;
+}
+
+.stat, .panel {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  padding: 20px;
+}
+
+.stat span { color: var(--muted); font-size: 13px; }
+.stat strong { display: block; font-size: 34px; margin-top: 8px; }
+
+.toolbar {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 22px 0;
+}
+
+.toolbar input, .toolbar select,
+.form-grid input, .form-grid select {
+  padding: 12px;
+  border: 1px solid #c8d5cc;
+  border-radius: 9px;
+  background: white;
+  color: var(--green);
+}
+
+.toolbar input { flex: 1; min-width: 200px; }
+
+.primary, .secondary {
+  border: 0;
+  border-radius: 10px;
+  padding: 12px 17px;
+  font-weight: bold;
+}
+
+.primary { background: var(--green); color: white; }
+.secondary { background: var(--lime); color: var(--green); }
+
+.table-wrap { overflow-x: auto; }
+
+table {
+  width: 100%;
+  min-width: 820px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+th, td {
+  padding: 14px 10px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+
+th {
+  color: var(--muted);
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+td button {
+  border: 1px solid var(--line);
+  background: white;
+  padding: 7px 11px;
+  border-radius: 8px;
+  color: var(--green);
+}
+
+.pill {
+  display: inline-block;
+  padding: 7px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+  background: #eee;
+}
+
+.delivered, .received { background: #dcf3d4; }
+.transit, .pending { background: #fff0c5; }
+.delayed, .missing { background: #ffe0d7; }
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+dialog {
+  border: 0;
+  border-radius: 18px;
+  width: min(560px, calc(100% - 24px));
+  max-height: 90vh;
+  overflow: auto;
+  padding: 25px;
+  color: var(--green);
+}
+
+dialog::backdrop { background: #10271fc9; }
+
+.dialog-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.dialog-head button {
+  border: 0;
+  background: transparent;
+  font-size: 26px;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+}
+
+.empty {
+  padding: 25px;
+  text-align: center;
+  color: var(--muted);
+}
+
+footer {
+  padding: 20px 5%;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@media(max-width:750px) {
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .form-grid { grid-template-columns: 1fr; }
+}
+
+@media(max-width:400px) {
+  .stats { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div>
+    <h1>FlowTrack <span style="color:#ff9e78">↗</span></h1>
+    <small>Delivery Operations Dashboard</small>
+  </div>
+  <span>Interactive portfolio prototype</span>
+</header>
+
+<main>
+  <h2>Delivery overview</h2>
+  <p class="lead">
+    Track deliveries, proof of delivery (POD) and goods received
+    vouchers (GRV) in one place. All records are fictional demonstration data.
+  </p>
+
+  <div class="stats">
+    <div class="stat">
+      <span>Total deliveries</span>
+      <strong id="total">0</strong>
+    </div>
+    <div class="stat">
+      <span>Delivered</span>
+      <strong id="delivered">0</strong>
+    </div>
+    <div class="stat">
+      <span>Missing PODs</span>
+      <strong id="missingPod">0</strong>
+    </div>
+    <div class="stat">
+      <span>Missing GRVs</span>
+      <strong id="missingGrv">0</strong>
+    </div>
+  </div>
+
+  <section class="panel">
+    <h2>Delivery register</h2>
+
+    <div class="toolbar">
+      <input
+        id="search"
+        placeholder="Search delivery, destination or transporter"
+        aria-label="Search deliveries"
+      >
+
+      <select id="statusFilter" aria-label="Filter by status">
+        <option value="all">All statuses</option>
+        <option>Scheduled</option>
+        <option>In transit</option>
+        <option>Delivered</option>
+        <option>Delayed</option>
+      </select>
+
+      <button class="primary" id="addBtn">+ Add delivery</button>
+      <button class="secondary" id="exportBtn">Export CSV</button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Reference</th>
+            <th>Date</th>
+            <th>Destination</th>
+            <th>Transporter</th>
+            <th>Status</th>
+            <th>POD</th>
+            <th>GRV</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+
+    <p class="empty" id="empty" hidden>No matching deliveries.</p>
+  </section>
+</main>
+
+<dialog id="editor">
+  <div class="dialog-head">
+    <h2 id="dialogTitle">Add delivery</h2>
+    <button id="closeBtn" aria-label="Close">×</button>
+  </div>
+
+  <form id="deliveryForm">
+    <div class="form-grid">
+      <label class="field">
+        Delivery reference
+        <input id="ref" required maxlength="40">
+      </label>
+
+      <label class="field">
+        Delivery date
+        <input id="date" type="date" required>
+      </label>
+
+      <label class="field">
+        Destination
+        <input id="destination" required maxlength="80">
+      </label>
+
+      <label class="field">
+        Transporter
+        <input id="transporter" required maxlength="80">
+      </label>
+
+      <label class="field">
+        Delivery status
+        <select id="status">
+          <option>Scheduled</option>
+          <option>In transit</option>
+          <option>Delivered</option>
+          <option>Delayed</option>
+        </select>
+      </label>
+
+      <label class="field">
+        POD status
+        <select id="pod">
+          <option>Missing</option>
+          <option>Pending</option>
+          <option>Received</option>
+        </select>
+      </label>
+
+      <label class="field">
+        GRV status
+        <select id="grv">
+          <option>Missing</option>
+          <option>Pending</option>
+          <option>Received</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="actions">
+      <button class="primary" type="submit">Save delivery</button>
+      <button class="secondary" type="button" id="cancelBtn">Cancel</button>
+      <button type="button" id="deleteBtn" hidden>Delete record</button>
+    </div>
+  </form>
+</dialog>
+
+<footer>
+  FlowTrack — fictional demonstration records only.
+  Data is stored locally in this browser, not on a server.
+</footer>
+
+<script>
+const seed = [
+  {
+    id:1, ref:"FT-1001", date:"2026-10-19",
+    destination:"North Hub", transporter:"Atlas Freight",
+    status:"Delivered", pod:"Received", grv:"Received"
+  },
+  {
+    id:2, ref:"FT-1002", date:"2026-10-20",
+    destination:"East Depot", transporter:"Summit Logistics",
+    status:"Delivered", pod:"Missing", grv:"Pending"
+  },
+  {
+    id:3, ref:"FT-1003", date:"2026-10-21",
+    destination:"West Warehouse", transporter:"Atlas Freight",
+    status:"In transit", pod:"Pending", grv:"Pending"
+  },
+  {
+    id:4, ref:"FT-1004", date:"2026-10-22",
+    destination:"Central Plant", transporter:"Cedar Transport",
+    status:"Delayed", pod:"Missing", grv:"Missing"
+  },
+  {
+    id:5, ref:"FT-1005", date:"2026-10-23",
+    destination:"South Terminal", transporter:"Summit Logistics",
+    status:"Delivered", pod:"Received", grv:"Missing"
+  }
+];
+
+const storageKey = "flowtrack_demo_v1";
+let deliveries;
+
+try {
+  const saved = JSON.parse(localStorage.getItem(storageKey));
+  deliveries = Array.isArray(saved)
+    ? saved
+    : seed.map(item => ({...item}));
+} catch {
+  deliveries = seed.map(item => ({...item}));
+}
+
+let editingId = null;
+
+const $ = id => document.getElementById(id);
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[char]));
+}
+
+function save() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(deliveries));
+  } catch {
+    alert("Browser storage is unavailable. Changes may not persist.");
+  }
+}
+
+function pill(value) {
+  const classes = {
+    "Delivered":"delivered",
+    "Received":"received",
+    "Missing":"missing",
+    "Delayed":"delayed",
+    "In transit":"transit"
+  };
+
+  const cls = classes[value] || "pending";
+  return '<span class="pill ' + cls + '">' +
+    escapeHtml(value) + '</span>';
+}
+
+function render() {
+  const query = $("search").value.toLowerCase().trim();
+  const filter = $("statusFilter").value;
+
+  const filtered = deliveries.filter(item => {
+    const matchesStatus =
+      filter === "all" || item.status === filter;
+
+    const matchesSearch = [
+      item.ref,
+      item.destination,
+      item.transporter
+    ].some(value =>
+      String(value).toLowerCase().includes(query)
+    );
+
+    return matchesStatus && matchesSearch;
+  });
+
+  $("rows").innerHTML = filtered.map(item => `
+    <tr>
+      <td><strong>${escapeHtml(item.ref)}</strong></td>
+      <td>${escapeHtml(item.date)}</td>
+      <td>${escapeHtml(item.destination)}</td>
+      <td>${escapeHtml(item.transporter)}</td>
+      <td>${pill(item.status)}</td>
+      <td>${pill(item.pod)}</td>
+      <td>${pill(item.grv)}</td>
+      <td><button data-edit="${item.id}">Edit</button></td>
+    </tr>
+  `).join("");
+
+  $("empty").hidden = filtered.length > 0;
+
+  $("total").textContent = deliveries.length;
+
+  $("delivered").textContent = deliveries.filter(
+    item => item.status === "Delivered"
+  ).length;
+
+  $("missingPod").textContent = deliveries.filter(
+    item => item.status === "Delivered" &&
+    item.pod !== "Received"
+  ).length;
+
+  $("missingGrv").textContent = deliveries.filter(
+    item => item.status === "Delivered" &&
+    item.grv !== "Received"
+  ).length;
+}
+
+function openEditor(id = null) {
+  editingId = id;
+  const item = deliveries.find(record => record.id === id);
+
+  $("deliveryForm").reset();
+  $("dialogTitle").textContent = item
+    ? "Edit delivery"
+    : "Add delivery";
+
+  $("deleteBtn").hidden = !item;
+
+  if (item) {
+    for (const field of [
+      "ref", "date", "destination", "transporter",
+      "status", "pod", "grv"
+    ]) {
+      $(field).value = item[field];
+    }
+  }
+
+  $("editor").showModal();
+}
+
+function closeEditor() {
+  $("editor").close();
+}
+
+function formValue(field) {
+  return $(field).value.trim();
+}
+
+$("addBtn").onclick = () => openEditor();
+$("closeBtn").onclick = closeEditor;
+$("cancelBtn").onclick = closeEditor;
+$("search").oninput = render;
+$("statusFilter").onchange = render;
+
+$("rows").onclick = event => {
+  const button = event.target.closest("[data-edit]");
+  if (button) {
+    openEditor(Number(button.dataset.edit));
+  }
+};
+
+$("deliveryForm").onsubmit = event => {
+  event.preventDefault();
+
+  const data = {
+    ref:formValue("ref"),
+    date:formValue("date"),
+    destination:formValue("destination"),
+    transporter:formValue("transporter"),
+    status:formValue("status"),
+    pod:formValue("pod"),
+    grv:formValue("grv")
+  };
+
+  const duplicate = deliveries.some(item =>
+    item.ref.toLowerCase() === data.ref.toLowerCase() &&
+    item.id !== editingId
+  );
+
+  if (duplicate) {
+    alert("This reference already exists.");
+    return;
+  }
+
+  if (editingId !== null) {
+    const index = deliveries.findIndex(
+      item => item.id === editingId
+    );
+    if (index >= 0) {
+      deliveries[index] = {id:editingId, ...data};
+    }
+  } else {
+    deliveries.unshift({id:Date.now(), ...data});
+  }
+
+  save();
+  render();
+  closeEditor();
+};
+
+$("deleteBtn").onclick = () => {
+  if (
+    editingId !== null &&
+    confirm("Delete this fictional delivery record?")
+  ) {
+    deliveries = deliveries.filter(
+      item => item.id !== editingId
+    );
+    save();
+    render();
+    closeEditor();
+  }
+};
+
+$("exportBtn").onclick = () => {
+  const fields = [
+    "ref", "date", "destination", "transporter",
+    "status", "pod", "grv"
+  ];
+
+  const csv = [
+    fields.join(","),
+    ...deliveries.map(item =>
+      fields.map(field =>
+        '"' + String(item[field]).replace(/"/g, '""') + '"'
+      ).join(",")
+    )
+  ].join("\r\n");
+
+  const blob = new Blob(
+    [csv],
+    {type:"text/csv;charset=utf-8"}
+  );
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "flowtrack-demo.csv";
+  link.click();
+
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+};
+
+render();
+</script>
+
+</body>
+</html>
