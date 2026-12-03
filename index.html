@@ -2,9 +2,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FlowTrack | Industrial Project Control</title>
+<title>FlowTrack | Industrial Operations</title>
 
 <style>
 :root {
@@ -109,7 +109,9 @@ button {
   font-size: 13px;
 }
 
-button:hover { border-color: var(--orange); }
+button:hover {
+  border-color: var(--orange);
+}
 
 button.active, button.primary {
   background: var(--orange);
@@ -144,7 +146,9 @@ button.active, button.primary {
   font-variant-numeric: tabular-nums;
 }
 
-.muted, small { color: #65666A; }
+.muted, small {
+  color: #65666A;
+}
 
 .metric small {
   font-size: 12px;
@@ -164,7 +168,9 @@ button.active, button.primary {
   border-radius: 4px;
 }
 
-.bar i.done { background: var(--orange); }
+.bar i.done {
+  background: var(--orange);
+}
 
 table {
   width: 100%;
@@ -185,7 +191,9 @@ th {
   letter-spacing: .5px;
 }
 
-.scroll { overflow: auto; }
+.scroll {
+  overflow: auto;
+}
 
 dialog {
   border: 0;
@@ -196,7 +204,9 @@ dialog {
   padding: 24px;
 }
 
-dialog::backdrop { background: #303236BB; }
+dialog::backdrop {
+  background: #303236BB;
+}
 
 label {
   display: flex;
@@ -205,12 +215,21 @@ label {
   font-size: 13px;
 }
 
-input { min-width: 0; }
+input {
+  min-width: 0;
+}
 
-h2, h3 { margin-top: 0; }
-h2 { letter-spacing: -.6px; }
+h2, h3 {
+  margin-top: 0;
+}
 
-.warn { color: #A15C00; }
+h2 {
+  letter-spacing: -.6px;
+}
+
+.warn {
+  color: #A15C00;
+}
 
 .toolbar {
   display: flex;
@@ -226,21 +245,23 @@ footer {
   font-size: 12px;
 }
 
-.notice {
-  padding: 12px;
-  background: #F8EEE7;
-  border-left: 3px solid var(--orange);
-  border-radius: 8px;
-  margin-bottom: 16px;
-  font-size: 12px;
+[hidden] {
+  display: none !important;
 }
 
-[hidden] { display: none !important; }
-
 @media(max-width: 600px) {
-  main { padding: 14px; }
-  .ash-art { width: 60%; opacity: .4; }
-  header h1 { font-size: 30px; }
+  main {
+    padding: 14px;
+  }
+
+  .ash-art {
+    width: 60%;
+    opacity: .4;
+  }
+
+  header h1 {
+    font-size: 30px;
+  }
 }
 </style>
 </head>
@@ -248,14 +269,16 @@ footer {
 <body>
 
 <header>
-  <svg id="ashArt" class="ash-art"
+
+  <svg id="ashArt"
+       class="ash-art"
        viewBox="0 0 350 130"
        preserveAspectRatio="xMidYMid slice"
        aria-hidden="true">
   </svg>
 
   <div class="eyebrow">
-    Industrial logistics / Project controls
+    Industrial operations / Project controls
   </div>
 
   <h1>Flow<span>Track.</span></h1>
@@ -263,24 +286,20 @@ footer {
   <p>Integrated operational &amp; financial control</p>
 
   <span class="material-tag">
-    FLY ASH · MATERIALS MANAGEMENT
+    MATERIALS · LOGISTICS · PROJECT CONTROL
   </span>
+
 </header>
 
 <main>
-  <div class="notice">
-    Demonstration workspace · Local browser storage only.
-    Do not enter confidential company records.
-    Reported management figures are separate from
-    demonstration transaction records.
-  </div>
-
   <nav id="nav"></nav>
   <section id="page"></section>
 </main>
 
 <dialog id="editor">
+
   <form id="form">
+
     <h2>Transaction record</h2>
 
     <div class="grid" id="fields"></div>
@@ -288,6 +307,7 @@ footer {
     <p id="err" class="warn"></p>
 
     <div class="toolbar">
+
       <button class="primary" type="submit">
         Save transaction
       </button>
@@ -296,12 +316,15 @@ footer {
         onclick="document.getElementById('editor').close()">
         Cancel
       </button>
+
     </div>
+
   </form>
+
 </dialog>
 
 <footer>
-  FlowTrack 2.0 · Industrial Edition · Prototype
+  FlowTrack · Industrial Operations &amp; Financial Control
 </footer>
 
 <script>
@@ -319,25 +342,50 @@ const esc = v => String(v ?? '').replace(
   }[c])
 );
 
-// Subtle fly ash particle detailing
+// Industrial fly ash particle detailing
 
-const ashColors = ['#898989', '#C6C3BE', '#E1A07D'];
+const ashColors = [
+  '#898989',
+  '#C6C3BE',
+  '#E1A07D'
+];
 
 for (let i = 0; i < 180; i++) {
+
   const circle = document.createElementNS(
-    'http://www.w3.org/2000/svg', 'circle'
+    'http://www.w3.org/2000/svg',
+    'circle'
   );
 
-  circle.setAttribute('cx', (i * 73 + 19) % 350);
-  circle.setAttribute('cy', (i * 47 + 11) % 130);
-  circle.setAttribute('r', 0.4 + (i % 12) * 0.18);
-  circle.setAttribute('fill', ashColors[i % 3]);
-  circle.setAttribute('opacity', 0.12 + (i % 9) * 0.045);
+  circle.setAttribute(
+    'cx',
+    (i * 73 + 19) % 350
+  );
+
+  circle.setAttribute(
+    'cy',
+    (i * 47 + 11) % 130
+  );
+
+  circle.setAttribute(
+    'r',
+    0.4 + (i % 12) * 0.18
+  );
+
+  circle.setAttribute(
+    'fill',
+    ashColors[i % 3]
+  );
+
+  circle.setAttribute(
+    'opacity',
+    0.12 + (i % 9) * 0.045
+  );
 
   $('ashArt').appendChild(circle);
 }
 
-// Local database
+// Database and existing records
 
 const key = 'flowtrack_v2_demo';
 
@@ -345,39 +393,51 @@ let rows = [];
 let audit = [];
 
 let credit = {
-  balance: 323711.72,
-  limit: 375000,
-  proposed: 450000
+  balance: 0,
+  limit: 0,
+  proposed: 0
 };
 
 try {
-  let saved = JSON.parse(localStorage.getItem(key));
+
+  let saved = JSON.parse(
+    localStorage.getItem(key)
+  );
 
   if (saved) {
+
     rows = saved.rows || [];
     audit = saved.audit || [];
     credit = saved.credit || credit;
+
   } else {
+
     let old = JSON.parse(
       localStorage.getItem('flowtrack_demo_v1')
     );
 
     if (Array.isArray(old)) {
+
       rows = old.map(r => ({
         ...r,
-        deliveryDate: r.status === 'Delivered' ? r.date : '',
+        deliveryDate:
+          r.status === 'Delivered' ? r.date : '',
         plannedDate: r.date
       }));
+
     }
+
   }
+
 } catch (error) {
   console.error(error);
 }
 
 let tab = 'Dashboard';
 let editing = null;
+let month = '';
 
-// Continuous transaction workflow
+// Transaction lifecycle
 
 const stages = [
   ['orderDate', 'Order'],
@@ -389,107 +449,179 @@ const stages = [
   ['paid', 'Payment']
 ];
 
+// Transaction data fields
+
 const fields = [
+
   ['ref', 'Delivery reference', 'text'],
   ['po', 'Purchase order', 'text'],
+
+  ['client', 'Client', 'text'],
+  ['supplier', 'Supplier', 'text'],
+  ['product', 'Material / product', 'text'],
+
   ['destination', 'Destination', 'text'],
   ['transporter', 'Transporter', 'text'],
   ['tons', 'Received tonnes', 'number'],
+
   ['plannedDate', 'Planned delivery', 'date'],
   ['orderDate', 'Order date', 'date'],
   ['deliveryDate', 'Actual delivery date', 'date'],
+
   ['podRef', 'POD reference', 'text'],
   ['podDate', 'POD received', 'date'],
+
   ['grvRef', 'GRV reference', 'text'],
   ['grvDate', 'GRV received', 'date'],
+
   ['invoice', 'Invoice number', 'text'],
   ['amount', 'Invoice gross amount (R)', 'number'],
   ['submitted', 'Invoice submitted', 'date'],
   ['approved', 'Invoice approved', 'date'],
+
   ['due', 'Payment due', 'date'],
   ['received', 'Amount received (R)', 'number'],
   ['paymentRef', 'Payment reference', 'text'],
   ['paid', 'Full payment date', 'date'],
+
   ['owner', 'Responsible person', 'text'],
   ['notes', 'Notes / exceptions', 'text']
+
 ];
 
 const money = n => Number(n).toLocaleString(
   'en-ZA',
-  { style: 'currency', currency: 'ZAR' }
+  {
+    style: 'currency',
+    currency: 'ZAR'
+  }
 );
 
 const days = (a, b) => a && b
   ? (Date.parse(b) - Date.parse(a)) / 86400000
   : null;
 
+// Save records
+
 function persist() {
+
   try {
+
     localStorage.setItem(
       key,
-      JSON.stringify({ rows, audit, credit })
+      JSON.stringify({
+        rows,
+        audit,
+        credit
+      })
     );
+
     return true;
+
   } catch {
-    alert('Storage unavailable. Export your records before closing.');
+
+    alert(
+      'Storage unavailable. Export your records before closing.'
+    );
+
     return false;
+
   }
+
 }
 
+// Transaction progress
+
 function complete(r, k) {
+
   if (k === 'paid') {
+
     return !!r.paid &&
       Number(r.amount) > 0 &&
       Number(r.received) >= Number(r.amount);
+
   }
 
   return !!r[k];
+
 }
 
 function next(r) {
+
   return stages.find(
     ([k]) => !complete(r, k)
   )?.[1] || 'Closed';
+
 }
 
 function bar(r) {
+
   return '<div class="bar">' +
+
     stages.map(([k, t]) =>
+
       `<i class="${complete(r, k) ? 'done' : ''}"
-          title="${t}"></i>`
+          title="${t}">
+       </i>`
+
     ).join('') +
+
     '</div>';
+
 }
 
+// Dashboard components
+
 function metric(t, v) {
+
   return `
     <div class="metric">
       <small>${t}</small>
       <strong>${v}</strong>
     </div>
   `;
+
 }
 
 function table(headers, body) {
+
   return `
+
     <div class="scroll">
+
       <table>
+
         <thead>
+
           <tr>
-            ${headers.map(h => `<th>${h}</th>`).join('')}
+            ${headers.map(h =>
+              `<th>${h}</th>`
+            ).join('')}
           </tr>
+
         </thead>
+
         <tbody>
-          ${body || `<tr><td colspan="${headers.length}">
-            No records yet.
-          </td></tr>`}
+
+          ${body || `
+            <tr>
+              <td colspan="${headers.length}">
+                No records yet.
+              </td>
+            </tr>
+          `}
+
         </tbody>
+
       </table>
+
     </div>
+
   `;
+
 }
 
-// Main application
+// Application navigation
 
 function render() {
 
@@ -505,15 +637,25 @@ function render() {
   ];
 
   $('nav').innerHTML = tabs.map(t => `
-    <button class="${tab === t ? 'active' : ''}"
-            data-tab="${t}">
+
+    <button
+      class="${tab === t ? 'active' : ''}"
+      data-tab="${t}">
+
       ${t}
+
     </button>
+
   `).join('');
 
-  let delivered = rows.filter(r => r.deliveryDate);
+  let delivered = rows.filter(r =>
+    r.deliveryDate &&
+    (!month || r.deliveryDate.startsWith(month))
+  );
 
-  let invoiced = delivered.filter(r => r.submitted);
+  let invoiced = delivered.filter(
+    r => r.submitted
+  );
 
   let p = $('page');
 
@@ -522,83 +664,109 @@ function render() {
   if (tab === 'Dashboard') {
 
     p.innerHTML = `
+
       <h2>Management overview</h2>
 
-      <div class="panel">
-        <h3>Reported November 2026 performance</h3>
+      <div class="toolbar">
 
-        <div class="grid">
-          ${metric('Completed deliveries', 19)}
-          ${metric('Invoiced', 17)}
-          ${metric('Awaiting invoice', 2)}
-          ${metric('Invoice conversion', '89.47%')}
-        </div>
+        <label>
 
-        <div class="bar">
-          <i class="done" style="flex:17"></i>
-          <i style="flex:2;background:#85878A"></i>
-        </div>
+          Reporting month
 
-        <p>17 invoiced · 2 outstanding</p>
+          <input
+            type="month"
+            id="month"
+            value="${month}">
 
-        <small>
-          Client invoice approval status remains unverified.
-        </small>
+        </label>
+
       </div>
-
-      <div class="panel">
-        <h3>December 2026</h3>
-        <div class="grid">
-          ${metric('Reported deliveries', 2)}
-          ${metric('November backlog', 2)}
-        </div>
-        <small>December invoicing status unconfirmed.</small>
-      </div>
-
-      <h3>Local demonstration register</h3>
 
       <div class="grid">
-        ${metric('Completed', delivered.length)}
-        ${metric('Submitted', invoiced.length)}
+
         ${metric(
-          'Awaiting invoice',
+          'Completed deliveries',
+          delivered.length
+        )}
+
+        ${metric(
+          'Invoiced deliveries',
+          invoiced.length
+        )}
+
+        ${metric(
+          'Awaiting invoicing',
           delivered.length - invoiced.length
         )}
+
         ${metric(
-          'Conversion',
+          'Invoice conversion',
           delivered.length
-            ? (100 * invoiced.length /
-               delivered.length).toFixed(2) + '%'
+            ? (
+                100 * invoiced.length /
+                delivered.length
+              ).toFixed(2) + '%'
             : '—'
         )}
+
       </div>
 
-      <button class="primary" onclick="edit()">
+      <button
+        class="primary"
+        onclick="edit()">
+
         + Register delivery
+
       </button>
+
     `;
 
+    $('month').onchange = e => {
+
+      month = e.target.value;
+      render();
+
+    };
+
     return;
+
   }
 
-  // Supplier credit utilisation
+  // Supplier credit management
 
   if (tab === 'Credit') {
 
     p.innerHTML = `
-      <h2>Supplier credit scenario</h2>
+
+      <h2>Supplier credit management</h2>
 
       <div class="grid">
-        ${metric('Statement balance', money(credit.balance))}
-        ${metric('Working limit', money(credit.limit))}
+
         ${metric(
-          'Estimated headroom',
+          'Statement balance',
+          money(credit.balance)
+        )}
+
+        ${metric(
+          'Credit limit',
+          money(credit.limit)
+        )}
+
+        ${metric(
+          'Estimated available credit',
           money(credit.limit - credit.balance)
         )}
+
         ${metric(
-          'Utilisation',
-          (100 * credit.balance / credit.limit).toFixed(2) + '%'
+          'Credit utilisation',
+          credit.limit > 0
+            ? (
+                100 * credit.balance /
+                credit.limit
+              ).toFixed(2) + '%'
+            : '—'
         )}
+
       </div>
 
       <div class="panel">
@@ -606,74 +774,95 @@ function render() {
         <h3>Credit extension scenario</h3>
 
         <p>
-          Proposed limit: ${money(credit.proposed)}
+          Proposed credit limit:
+          ${money(credit.proposed)}
         </p>
 
         <p>
-          Estimated headroom:
+          Estimated available credit:
           ${money(credit.proposed - credit.balance)}
         </p>
 
-        <p>
-          Proposed utilisation:
-          ${(100 * credit.balance / credit.proposed).toFixed(2)}%
-        </p>
-
         <small>
-          Reported 3 December 2026.
-          Credit limit unverified; excludes commitments.
-          This is not a reconciled supplier ledger.
+          Statement-based credit estimate,
+          excluding unbilled commitments.
         </small>
 
-        <form id="creditForm" class="grid"
-              style="margin-top:20px">
+        <form
+          id="creditForm"
+          class="grid"
+          style="margin-top:20px">
 
-          ${['balance', 'limit', 'proposed'].map(k => `
+          ${[
+            'balance',
+            'limit',
+            'proposed'
+          ].map(k => `
+
             <label>
-              ${k}
-              <input name="${k}"
-                     type="number"
-                     min="${k === 'balance' ? 0 : 1}"
-                     step="0.01"
-                     required
-                     value="${credit[k]}">
+
+              ${k === 'balance'
+                ? 'Statement balance'
+                : k === 'limit'
+                  ? 'Credit limit'
+                  : 'Proposed limit'}
+
+              <input
+                name="${k}"
+                type="number"
+                min="${k === 'balance' ? 0 : 1}"
+                step="0.01"
+                required
+                value="${credit[k]}">
+
             </label>
+
           `).join('')}
 
           <button class="primary">
-            Update scenario
+            Update credit position
           </button>
 
         </form>
 
       </div>
+
     `;
 
     $('creditForm').onsubmit = e => {
+
       e.preventDefault();
 
       credit = Object.fromEntries(
+
         [...new FormData(e.target)].map(
           ([k, v]) => [k, Number(v)]
         )
+
       );
 
       persist();
       render();
+
     };
 
     return;
+
   }
 
-  // SOP performance measurement
+  // SOP performance analytics
 
   if (tab === 'SOP analytics') {
 
-    let pairs = stages.slice(1).map(([k, t], i) => [
-      stages[i][0],
-      k,
-      stages[i][1] + ' → ' + t
-    ]);
+    let pairs = stages.slice(1).map(
+      ([k, t], i) => [
+
+        stages[i][0],
+        k,
+        stages[i][1] + ' → ' + t
+
+      ]
+    );
 
     pairs.push([
       'orderDate',
@@ -682,44 +871,78 @@ function render() {
     ]);
 
     p.innerHTML = `
-      <h2>SOP cycle time</h2>
+
+      <h2>Performance analytics</h2>
 
       <div class="panel">
+
+        <h3>Transaction cycle time</h3>
+
         ${table(
-          ['Stage', 'Average calendar days', 'Measured records'],
+
+          [
+            'Process stage',
+            'Average calendar days',
+            'Measured transactions'
+          ],
 
           pairs.map(([a, b, t]) => {
 
             let vals = rows
-              .filter(r => complete(r, a) && complete(r, b))
+
+              .filter(r =>
+                complete(r, a) &&
+                complete(r, b)
+              )
+
               .map(r => days(r[a], r[b]))
-              .filter(n => n !== null && n >= 0);
+
+              .filter(n =>
+                n !== null && n >= 0
+              );
 
             return `
+
               <tr>
+
                 <td>${t}</td>
+
                 <td>
+
                   ${vals.length
-                    ? (vals.reduce((a, b) => a + b, 0) /
-                       vals.length).toFixed(1)
+
+                    ? (
+                        vals.reduce(
+                          (a, b) => a + b,
+                          0
+                        ) / vals.length
+                      ).toFixed(1)
+
                     : '—'}
+
                 </td>
+
                 <td>${vals.length}</td>
+
               </tr>
+
             `;
 
           }).join('')
+
         )}
 
         <p class="muted">
-          Missing dates excluded.
           Open transactions appear in Exceptions.
+          Missing dates are excluded from calculations.
         </p>
 
       </div>
+
     `;
 
     return;
+
   }
 
   // Activity history
@@ -727,62 +950,81 @@ function render() {
   if (tab === 'Audit trail') {
 
     p.innerHTML = `
-      <h2>Local activity history</h2>
+
+      <h2>Activity history · This device</h2>
 
       <div class="panel">
 
         ${table(
-          ['Time', 'Reference', 'Action'],
+
+          [
+            'Time',
+            'Reference',
+            'Action'
+          ],
 
           audit.map(a => `
+
             <tr>
+
               <td>${esc(a.time)}</td>
               <td>${esc(a.ref)}</td>
               <td>${esc(a.action)}</td>
+
             </tr>
+
           `).join('')
+
         )}
 
-        <small>
-          Local demonstration history.
-          Not a tamper-proof audit trail.
-        </small>
-
       </div>
+
     `;
 
     return;
+
   }
 
-  // Delivery register, documents, invoices and exceptions
+  // Delivery, document and invoice management
 
   let list = tab === 'Exceptions'
-    ? rows.filter(r => next(r) !== 'Closed')
+
+    ? rows.filter(r =>
+        next(r) !== 'Closed'
+      )
+
     : rows;
 
   p.innerHTML = `
+
     <h2>${tab}</h2>
 
     <div class="panel">
 
       <div class="toolbar">
 
-        <button class="primary" onclick="edit()">
+        <button
+          class="primary"
+          onclick="edit()">
+
           + Register delivery
+
         </button>
 
         <button onclick="exportCSV()">
           Export CSV
         </button>
 
-        <input id="search"
-               placeholder="Search reference or PO">
+        <input
+          id="search"
+          placeholder="Search reference, client or PO">
 
       </div>
 
       <div id="records"></div>
 
     </div>
+
   `;
 
   function draw() {
@@ -790,6 +1032,7 @@ function render() {
     let q = $('search').value.toLowerCase();
 
     $('records').innerHTML = table(
+
       [
         'Reference',
         'Details',
@@ -798,62 +1041,122 @@ function render() {
       ],
 
       list.filter(r =>
-        [r.ref, r.po, r.destination].some(
-          v => String(v || '').toLowerCase().includes(q)
+
+        [
+          r.ref,
+          r.po,
+          r.destination,
+          r.client,
+          r.supplier,
+          r.product
+        ].some(v =>
+          String(v || '')
+            .toLowerCase()
+            .includes(q)
         )
+
       ).map(r => `
 
         <tr>
 
           <td>
+
             <b>${esc(r.ref)}</b>
+
           </td>
 
           <td>
 
             ${tab === 'Documents'
 
-              ? `POD: ${esc(r.podRef || r.pod || 'Pending')}
-                 <br>
-                 GRV: ${esc(r.grvRef || r.grv || 'Pending')}`
+              ? `
+
+                POD:
+                ${esc(r.podRef || r.pod || 'Pending')}
+
+                <br>
+
+                GRV:
+                ${esc(r.grvRef || r.grv || 'Pending')}
+
+              `
 
               : tab === 'Invoices'
 
-                ? `${esc(r.invoice || 'Not recorded')}
-                   <br>
-                   ${r.amount ? money(r.amount) : '—'}
-                   · Received ${money(r.received || 0)}`
+                ? `
 
-                : `${esc(r.destination || '—')}
-                   <br>
-                   ${esc(r.deliveryDate || r.plannedDate || '—')}`
+                  ${esc(r.invoice || 'Not recorded')}
+
+                  <br>
+
+                  ${r.amount
+                    ? money(r.amount)
+                    : '—'}
+
+                  · Received
+                  ${money(r.received || 0)}
+
+                `
+
+                : `
+
+                  ${esc(r.destination || '—')}
+
+                  <br>
+
+                  ${esc(r.client || '')}
+
+                  ${r.supplier
+                    ? ' / ' + esc(r.supplier)
+                    : ''}
+
+                  <br>
+
+                  ${esc(
+                    r.deliveryDate ||
+                    r.plannedDate ||
+                    '—'
+                  )}
+
+                `
+
             }
 
           </td>
 
           <td>
+
             ${bar(r)}
+
             ${esc(next(r))}
+
           </td>
 
           <td>
+
             <button data-id="${esc(r.id)}">
+
               Update progress
+
             </button>
+
           </td>
 
         </tr>
 
       `).join('')
+
     );
+
   }
 
   $('search').oninput = draw;
 
   draw();
+
 }
 
-// Register or update transaction
+// Register and update transactions
 
 function edit(id) {
 
@@ -861,85 +1164,140 @@ function edit(id) {
     r => String(r.id) === String(id)
   ) || null;
 
-  $('fields').innerHTML = fields.map(([k, t, type]) => `
+  $('fields').innerHTML = fields.map(
 
-    <label>
+    ([k, t, type]) => `
 
-      ${t}
+      <label>
 
-      <input name="${k}"
-             type="${type}"
-             ${k === 'ref' ? 'required' : ''}
-             ${type === 'number' ? 'min="0" step="0.01"' : ''}
-             value="${esc(editing?.[k] ?? '')}">
+        ${t}
 
-    </label>
+        <input
 
-  `).join('');
+          name="${k}"
+
+          type="${type}"
+
+          ${k === 'ref'
+            ? 'required'
+            : ''}
+
+          ${type === 'number'
+            ? 'min="0" step="0.01"'
+            : ''}
+
+          value="${esc(editing?.[k] ?? '')}">
+
+      </label>
+
+    `
+
+  ).join('');
 
   $('err').textContent = '';
 
   $('editor').showModal();
+
 }
+
+// Validate and save transaction
 
 $('form').onsubmit = e => {
 
   e.preventDefault();
 
-  let r = Object.fromEntries(new FormData(e.target));
+  let r = Object.fromEntries(
+    new FormData(e.target)
+  );
 
   r.ref = r.ref.trim();
 
   let error = '';
 
   if (!r.ref) {
-    error = 'Reference required.';
+
+    error = 'Delivery reference required.';
+
   }
 
   if (rows.some(x =>
+
     x !== editing &&
-    String(x.ref).toLowerCase() === r.ref.toLowerCase()
+
+    String(x.ref).toLowerCase() ===
+    r.ref.toLowerCase()
+
   )) {
-    error = 'Duplicate reference.';
+
+    error = 'Duplicate delivery reference.';
+
   }
 
-  let dates = stages.map(([k]) => r[k]).filter(Boolean);
+  let dates = stages.map(
+    ([k]) => r[k]
+  ).filter(Boolean);
 
-  if (dates.some((d, i) => i && d < dates[i - 1])) {
-    error = 'Stage dates must be chronological.';
+  if (dates.some(
+    (d, i) => i && d < dates[i - 1]
+  )) {
+
+    error = 'Transaction dates must be chronological.';
+
   }
 
   if (r.paid && (
+
     !r.amount ||
+
     Number(r.amount) <= 0 ||
+
     Number(r.received) < Number(r.amount)
+
   )) {
+
     error = 'Full payment requires an invoice amount and sufficient receipts.';
+
   }
 
   if (error) {
+
     $('err').textContent = error;
+
     return;
+
   }
 
   let record = {
+
     ...editing,
     ...r,
+
     id: editing?.id || crypto.randomUUID()
+
   };
 
   if (editing) {
+
     rows[rows.indexOf(editing)] = record;
+
   } else {
+
     rows.push(record);
+
   }
 
   audit.unshift({
+
     time: new Date().toISOString(),
+
     ref: r.ref,
+
     action: editing
+
       ? 'Updated transaction'
+
       : 'Registered transaction'
+
   });
 
   persist();
@@ -947,15 +1305,19 @@ $('form').onsubmit = e => {
   $('editor').close();
 
   render();
+
 };
 
-// Navigation
+// Navigation events
 
 $('nav').onclick = e => {
 
   if (e.target.dataset.tab) {
+
     tab = e.target.dataset.tab;
+
     render();
+
   }
 
 };
@@ -963,41 +1325,63 @@ $('nav').onclick = e => {
 $('page').onclick = e => {
 
   if (e.target.dataset.id) {
+
     edit(e.target.dataset.id);
+
   }
 
 };
 
-// Export transaction register
+// Export records to CSV
 
 function exportCSV() {
 
   let keys = fields.map(f => f[0]);
 
   let quote = v => '"' +
+
     String(v ?? '')
+
       .replace(/^[=+@-]/, "'$&")
+
       .replace(/"/g, '""') +
+
     '"';
 
   let csv = [
+
     keys.join(','),
+
     ...rows.map(r =>
+
       keys.map(k => quote(r[k])).join(',')
+
     )
+
   ].join('\r\n');
 
   let u = URL.createObjectURL(
-    new Blob([csv], { type: 'text/csv' })
+
+    new Blob(
+      [csv],
+      { type: 'text/csv' }
+    )
+
   );
 
   let a = document.createElement('a');
 
   a.href = u;
+
   a.download = 'flowtrack-transactions.csv';
+
   a.click();
 
-  setTimeout(() => URL.revokeObjectURL(u), 1000);
+  setTimeout(
+    () => URL.revokeObjectURL(u),
+    1000
+  );
+
 }
 
 render();
