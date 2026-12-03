@@ -2,208 +2,245 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FlowTrack | Delivery Operations Dashboard</title>
+<title>FlowTrack | Industrial Project Control</title>
 
 <style>
 :root {
-  --green: #18362f;
-  --cream: #fff4e5;
-  --coral: #ff9e78;
-  --lime: #d5ec9b;
-  --muted: #64756e;
-  --line: #dce5df;
+  --orange: #B64E24;
+  --charcoal: #303236;
+  --ash: #85878A;
+  --background: #F2F1EF;
+  --line: #DEDBD7;
 }
 
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f5f7f3;
-  color: var(--green);
+  font: 14px system-ui, Arial, sans-serif;
+  color: var(--charcoal);
+  background: var(--background);
 }
-
-button, input, select { font: inherit; }
-button { cursor: pointer; }
 
 header {
-  background: var(--green);
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(110deg, #303236 55%, #49494A);
   color: white;
-  padding: 24px 5%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
+  padding: 32px 5%;
+  border-bottom: 4px solid var(--orange);
 }
 
-header h1 { margin: 0; font-size: 28px; }
-header small { color: var(--lime); }
+header h1 {
+  margin: 0;
+  font-size: 36px;
+  letter-spacing: -1.5px;
+}
+
+header h1 span { color: #E28B60; }
+
+header p {
+  color: #F0C2AA;
+  margin: 6px 0;
+}
+
+header h1, header p, .eyebrow, .material-tag {
+  position: relative;
+  z-index: 1;
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 2.4px;
+  text-transform: uppercase;
+  color: #DDD4CE;
+  margin-bottom: 9px;
+}
+
+.ash-art {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: 45%;
+  pointer-events: none;
+  opacity: .8;
+}
+
+.material-tag {
+  display: inline-block;
+  font-size: 10px;
+  letter-spacing: 1.7px;
+  color: #F0C2AA;
+  border: 1px solid var(--orange);
+  padding: 5px 9px;
+  margin-top: 9px;
+}
 
 main {
   max-width: 1300px;
   margin: auto;
-  padding: 32px 5%;
+  padding: 24px;
 }
 
-.lead { color: var(--muted); line-height: 1.6; }
-
-.stats {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 15px;
-  margin: 25px 0;
+nav {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
 }
 
-.stat, .panel {
+button, input, select {
+  font: inherit;
+  padding: 10px;
+  border: 1px solid #D2CFCB;
+  border-radius: 6px;
+}
+
+button {
+  cursor: pointer;
+  background: white;
+  color: var(--charcoal);
+  font-weight: 600;
+  font-size: 13px;
+}
+
+button:hover { border-color: var(--orange); }
+
+button.active, button.primary {
+  background: var(--orange);
+  color: white;
+  border-color: var(--orange);
+}
+
+.panel, .metric {
   background: white;
   border: 1px solid var(--line);
-  border-radius: 17px;
-  padding: 20px;
-}
-
-.stat span { color: var(--muted); font-size: 13px; }
-.stat strong { display: block; font-size: 34px; margin-top: 8px; }
-
-.toolbar {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-  align-items: center;
-  margin: 22px 0;
-}
-
-.toolbar input, .toolbar select,
-.form-grid input, .form-grid select {
-  padding: 12px;
-  border: 1px solid #c8d5cc;
-  border-radius: 9px;
-  background: white;
-  color: var(--green);
-}
-
-.toolbar input { flex: 1; min-width: 200px; }
-
-.primary, .secondary {
-  border: 0;
   border-radius: 10px;
-  padding: 12px 17px;
-  font-weight: bold;
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 3px 12px #30323608;
 }
 
-.primary { background: var(--green); color: white; }
-.secondary { background: var(--lime); color: var(--green); }
+.metric {
+  border-top: 3px solid var(--orange);
+}
 
-.table-wrap { overflow-x: auto; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 12px;
+}
+
+.metric strong {
+  display: block;
+  font-size: 30px;
+  margin: 8px 0;
+  letter-spacing: -1px;
+  font-variant-numeric: tabular-nums;
+}
+
+.muted, small { color: #65666A; }
+
+.metric small {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.bar {
+  display: flex;
+  gap: 3px;
+  height: 12px;
+  margin: 8px 0;
+}
+
+.bar i {
+  flex: 1;
+  background: var(--line);
+  border-radius: 4px;
+}
+
+.bar i.done { background: var(--orange); }
 
 table {
   width: 100%;
-  min-width: 820px;
   border-collapse: collapse;
   text-align: left;
 }
 
-th, td {
-  padding: 14px 10px;
-  border-bottom: 1px solid var(--line);
-  font-size: 14px;
+td, th {
+  padding: 12px;
+  border-bottom: 1px solid #E5E2DE;
+  white-space: nowrap;
 }
 
 th {
-  color: var(--muted);
-  font-size: 12px;
+  font-size: 11px;
+  color: #65666A;
   text-transform: uppercase;
+  letter-spacing: .5px;
 }
 
-td button {
-  border: 1px solid var(--line);
-  background: white;
-  padding: 7px 11px;
-  border-radius: 8px;
-  color: var(--green);
-}
-
-.pill {
-  display: inline-block;
-  padding: 7px 10px;
-  border-radius: 20px;
-  font-size: 12px;
-  font-weight: bold;
-  background: #eee;
-}
-
-.delivered, .received { background: #dcf3d4; }
-.transit, .pending { background: #fff0c5; }
-.delayed, .missing { background: #ffe0d7; }
-
-.form-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
-}
-
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  font-size: 13px;
-  font-weight: bold;
-}
+.scroll { overflow: auto; }
 
 dialog {
   border: 0;
-  border-radius: 18px;
-  width: min(560px, calc(100% - 24px));
+  border-radius: 14px;
+  width: min(850px, 95vw);
   max-height: 90vh;
   overflow: auto;
-  padding: 25px;
-  color: var(--green);
+  padding: 24px;
 }
 
-dialog::backdrop { background: #10271fc9; }
+dialog::backdrop { background: #303236BB; }
 
-.dialog-head {
+label {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 13px;
 }
 
-.dialog-head button {
-  border: 0;
-  background: transparent;
-  font-size: 26px;
-}
+input { min-width: 0; }
 
-.actions {
+h2, h3 { margin-top: 0; }
+h2 { letter-spacing: -.6px; }
+
+.warn { color: #A15C00; }
+
+.toolbar {
   display: flex;
-  gap: 10px;
+  gap: 8px;
   flex-wrap: wrap;
-  margin-top: 22px;
-}
-
-.empty {
-  padding: 25px;
-  text-align: center;
-  color: var(--muted);
+  margin-bottom: 15px;
 }
 
 footer {
-  padding: 20px 5%;
+  padding: 20px;
+  color: #65666A;
   text-align: center;
-  color: var(--muted);
   font-size: 12px;
 }
 
-@media(max-width:750px) {
-  .stats { grid-template-columns: repeat(2, 1fr); }
-  .form-grid { grid-template-columns: 1fr; }
+.notice {
+  padding: 12px;
+  background: #F8EEE7;
+  border-left: 3px solid var(--orange);
+  border-radius: 8px;
+  margin-bottom: 16px;
+  font-size: 12px;
 }
 
-@media(max-width:400px) {
-  .stats { grid-template-columns: 1fr; }
+[hidden] { display: none !important; }
+
+@media(max-width: 600px) {
+  main { padding: 14px; }
+  .ash-art { width: 60%; opacity: .4; }
+  header h1 { font-size: 30px; }
 }
 </style>
 </head>
@@ -211,409 +248,760 @@ footer {
 <body>
 
 <header>
-  <div>
-    <h1>FlowTrack <span style="color:#ff9e78">↗</span></h1>
-    <small>Delivery Operations Dashboard</small>
+  <svg id="ashArt" class="ash-art"
+       viewBox="0 0 350 130"
+       preserveAspectRatio="xMidYMid slice"
+       aria-hidden="true">
+  </svg>
+
+  <div class="eyebrow">
+    Industrial logistics / Project controls
   </div>
-  <span>Interactive portfolio prototype</span>
+
+  <h1>Flow<span>Track.</span></h1>
+
+  <p>Integrated operational &amp; financial control</p>
+
+  <span class="material-tag">
+    FLY ASH · MATERIALS MANAGEMENT
+  </span>
 </header>
 
 <main>
-  <h2>Delivery overview</h2>
-  <p class="lead">
-    Track deliveries, proof of delivery (POD) and goods received
-    vouchers (GRV) in one place. All records are fictional demonstration data.
-  </p>
-
-  <div class="stats">
-    <div class="stat">
-      <span>Total deliveries</span>
-      <strong id="total">0</strong>
-    </div>
-    <div class="stat">
-      <span>Delivered</span>
-      <strong id="delivered">0</strong>
-    </div>
-    <div class="stat">
-      <span>Missing PODs</span>
-      <strong id="missingPod">0</strong>
-    </div>
-    <div class="stat">
-      <span>Missing GRVs</span>
-      <strong id="missingGrv">0</strong>
-    </div>
+  <div class="notice">
+    Demonstration workspace · Local browser storage only.
+    Do not enter confidential company records.
+    Reported management figures are separate from
+    demonstration transaction records.
   </div>
 
-  <section class="panel">
-    <h2>Delivery register</h2>
-
-    <div class="toolbar">
-      <input
-        id="search"
-        placeholder="Search delivery, destination or transporter"
-        aria-label="Search deliveries"
-      >
-
-      <select id="statusFilter" aria-label="Filter by status">
-        <option value="all">All statuses</option>
-        <option>Scheduled</option>
-        <option>In transit</option>
-        <option>Delivered</option>
-        <option>Delayed</option>
-      </select>
-
-      <button class="primary" id="addBtn">+ Add delivery</button>
-      <button class="secondary" id="exportBtn">Export CSV</button>
-    </div>
-
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Reference</th>
-            <th>Date</th>
-            <th>Destination</th>
-            <th>Transporter</th>
-            <th>Status</th>
-            <th>POD</th>
-            <th>GRV</th>
-            <th>Action</th>
-          </tr>
-        </thead>
-        <tbody id="rows"></tbody>
-      </table>
-    </div>
-
-    <p class="empty" id="empty" hidden>No matching deliveries.</p>
-  </section>
+  <nav id="nav"></nav>
+  <section id="page"></section>
 </main>
 
 <dialog id="editor">
-  <div class="dialog-head">
-    <h2 id="dialogTitle">Add delivery</h2>
-    <button id="closeBtn" aria-label="Close">×</button>
-  </div>
+  <form id="form">
+    <h2>Transaction record</h2>
 
-  <form id="deliveryForm">
-    <div class="form-grid">
-      <label class="field">
-        Delivery reference
-        <input id="ref" required maxlength="40">
-      </label>
+    <div class="grid" id="fields"></div>
 
-      <label class="field">
-        Delivery date
-        <input id="date" type="date" required>
-      </label>
+    <p id="err" class="warn"></p>
 
-      <label class="field">
-        Destination
-        <input id="destination" required maxlength="80">
-      </label>
+    <div class="toolbar">
+      <button class="primary" type="submit">
+        Save transaction
+      </button>
 
-      <label class="field">
-        Transporter
-        <input id="transporter" required maxlength="80">
-      </label>
-
-      <label class="field">
-        Delivery status
-        <select id="status">
-          <option>Scheduled</option>
-          <option>In transit</option>
-          <option>Delivered</option>
-          <option>Delayed</option>
-        </select>
-      </label>
-
-      <label class="field">
-        POD status
-        <select id="pod">
-          <option>Missing</option>
-          <option>Pending</option>
-          <option>Received</option>
-        </select>
-      </label>
-
-      <label class="field">
-        GRV status
-        <select id="grv">
-          <option>Missing</option>
-          <option>Pending</option>
-          <option>Received</option>
-        </select>
-      </label>
-    </div>
-
-    <div class="actions">
-      <button class="primary" type="submit">Save delivery</button>
-      <button class="secondary" type="button" id="cancelBtn">Cancel</button>
-      <button type="button" id="deleteBtn" hidden>Delete record</button>
+      <button type="button"
+        onclick="document.getElementById('editor').close()">
+        Cancel
+      </button>
     </div>
   </form>
 </dialog>
 
 <footer>
-  FlowTrack — fictional demonstration records only.
-  Data is stored locally in this browser, not on a server.
+  FlowTrack 2.0 · Industrial Edition · Prototype
 </footer>
 
 <script>
-const seed = [
-  {
-    id:1, ref:"FT-1001", date:"2026-10-19",
-    destination:"North Hub", transporter:"Atlas Freight",
-    status:"Delivered", pod:"Received", grv:"Received"
-  },
-  {
-    id:2, ref:"FT-1002", date:"2026-10-20",
-    destination:"East Depot", transporter:"Summit Logistics",
-    status:"Delivered", pod:"Missing", grv:"Pending"
-  },
-  {
-    id:3, ref:"FT-1003", date:"2026-10-21",
-    destination:"West Warehouse", transporter:"Atlas Freight",
-    status:"In transit", pod:"Pending", grv:"Pending"
-  },
-  {
-    id:4, ref:"FT-1004", date:"2026-10-22",
-    destination:"Central Plant", transporter:"Cedar Transport",
-    status:"Delayed", pod:"Missing", grv:"Missing"
-  },
-  {
-    id:5, ref:"FT-1005", date:"2026-10-23",
-    destination:"South Terminal", transporter:"Summit Logistics",
-    status:"Delivered", pod:"Received", grv:"Missing"
-  }
-];
-
-const storageKey = "flowtrack_demo_v1";
-let deliveries;
-
-try {
-  const saved = JSON.parse(localStorage.getItem(storageKey));
-  deliveries = Array.isArray(saved)
-    ? saved
-    : seed.map(item => ({...item}));
-} catch {
-  deliveries = seed.map(item => ({...item}));
-}
-
-let editingId = null;
 
 const $ = id => document.getElementById(id);
 
-function escapeHtml(value) {
-  return String(value).replace(/[&<>"']/g, char => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  }[char]));
-}
+const esc = v => String(v ?? '').replace(
+  /[&<>"']/g,
+  c => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[c])
+);
 
-function save() {
-  try {
-    localStorage.setItem(storageKey, JSON.stringify(deliveries));
-  } catch {
-    alert("Browser storage is unavailable. Changes may not persist.");
-  }
-}
+// Subtle fly ash particle detailing
 
-function pill(value) {
-  const classes = {
-    "Delivered":"delivered",
-    "Received":"received",
-    "Missing":"missing",
-    "Delayed":"delayed",
-    "In transit":"transit"
-  };
+const ashColors = ['#898989', '#C6C3BE', '#E1A07D'];
 
-  const cls = classes[value] || "pending";
-  return '<span class="pill ' + cls + '">' +
-    escapeHtml(value) + '</span>';
-}
-
-function render() {
-  const query = $("search").value.toLowerCase().trim();
-  const filter = $("statusFilter").value;
-
-  const filtered = deliveries.filter(item => {
-    const matchesStatus =
-      filter === "all" || item.status === filter;
-
-    const matchesSearch = [
-      item.ref,
-      item.destination,
-      item.transporter
-    ].some(value =>
-      String(value).toLowerCase().includes(query)
-    );
-
-    return matchesStatus && matchesSearch;
-  });
-
-  $("rows").innerHTML = filtered.map(item => `
-    <tr>
-      <td><strong>${escapeHtml(item.ref)}</strong></td>
-      <td>${escapeHtml(item.date)}</td>
-      <td>${escapeHtml(item.destination)}</td>
-      <td>${escapeHtml(item.transporter)}</td>
-      <td>${pill(item.status)}</td>
-      <td>${pill(item.pod)}</td>
-      <td>${pill(item.grv)}</td>
-      <td><button data-edit="${item.id}">Edit</button></td>
-    </tr>
-  `).join("");
-
-  $("empty").hidden = filtered.length > 0;
-
-  $("total").textContent = deliveries.length;
-
-  $("delivered").textContent = deliveries.filter(
-    item => item.status === "Delivered"
-  ).length;
-
-  $("missingPod").textContent = deliveries.filter(
-    item => item.status === "Delivered" &&
-    item.pod !== "Received"
-  ).length;
-
-  $("missingGrv").textContent = deliveries.filter(
-    item => item.status === "Delivered" &&
-    item.grv !== "Received"
-  ).length;
-}
-
-function openEditor(id = null) {
-  editingId = id;
-  const item = deliveries.find(record => record.id === id);
-
-  $("deliveryForm").reset();
-  $("dialogTitle").textContent = item
-    ? "Edit delivery"
-    : "Add delivery";
-
-  $("deleteBtn").hidden = !item;
-
-  if (item) {
-    for (const field of [
-      "ref", "date", "destination", "transporter",
-      "status", "pod", "grv"
-    ]) {
-      $(field).value = item[field];
-    }
-  }
-
-  $("editor").showModal();
-}
-
-function closeEditor() {
-  $("editor").close();
-}
-
-function formValue(field) {
-  return $(field).value.trim();
-}
-
-$("addBtn").onclick = () => openEditor();
-$("closeBtn").onclick = closeEditor;
-$("cancelBtn").onclick = closeEditor;
-$("search").oninput = render;
-$("statusFilter").onchange = render;
-
-$("rows").onclick = event => {
-  const button = event.target.closest("[data-edit]");
-  if (button) {
-    openEditor(Number(button.dataset.edit));
-  }
-};
-
-$("deliveryForm").onsubmit = event => {
-  event.preventDefault();
-
-  const data = {
-    ref:formValue("ref"),
-    date:formValue("date"),
-    destination:formValue("destination"),
-    transporter:formValue("transporter"),
-    status:formValue("status"),
-    pod:formValue("pod"),
-    grv:formValue("grv")
-  };
-
-  const duplicate = deliveries.some(item =>
-    item.ref.toLowerCase() === data.ref.toLowerCase() &&
-    item.id !== editingId
+for (let i = 0; i < 180; i++) {
+  const circle = document.createElementNS(
+    'http://www.w3.org/2000/svg', 'circle'
   );
 
-  if (duplicate) {
-    alert("This reference already exists.");
+  circle.setAttribute('cx', (i * 73 + 19) % 350);
+  circle.setAttribute('cy', (i * 47 + 11) % 130);
+  circle.setAttribute('r', 0.4 + (i % 12) * 0.18);
+  circle.setAttribute('fill', ashColors[i % 3]);
+  circle.setAttribute('opacity', 0.12 + (i % 9) * 0.045);
+
+  $('ashArt').appendChild(circle);
+}
+
+// Local database
+
+const key = 'flowtrack_v2_demo';
+
+let rows = [];
+let audit = [];
+
+let credit = {
+  balance: 323711.72,
+  limit: 375000,
+  proposed: 450000
+};
+
+try {
+  let saved = JSON.parse(localStorage.getItem(key));
+
+  if (saved) {
+    rows = saved.rows || [];
+    audit = saved.audit || [];
+    credit = saved.credit || credit;
+  } else {
+    let old = JSON.parse(
+      localStorage.getItem('flowtrack_demo_v1')
+    );
+
+    if (Array.isArray(old)) {
+      rows = old.map(r => ({
+        ...r,
+        deliveryDate: r.status === 'Delivered' ? r.date : '',
+        plannedDate: r.date
+      }));
+    }
+  }
+} catch (error) {
+  console.error(error);
+}
+
+let tab = 'Dashboard';
+let editing = null;
+
+// Continuous transaction workflow
+
+const stages = [
+  ['orderDate', 'Order'],
+  ['deliveryDate', 'Delivery'],
+  ['podDate', 'POD'],
+  ['grvDate', 'GRV'],
+  ['submitted', 'Invoice'],
+  ['approved', 'Approval'],
+  ['paid', 'Payment']
+];
+
+const fields = [
+  ['ref', 'Delivery reference', 'text'],
+  ['po', 'Purchase order', 'text'],
+  ['destination', 'Destination', 'text'],
+  ['transporter', 'Transporter', 'text'],
+  ['tons', 'Received tonnes', 'number'],
+  ['plannedDate', 'Planned delivery', 'date'],
+  ['orderDate', 'Order date', 'date'],
+  ['deliveryDate', 'Actual delivery date', 'date'],
+  ['podRef', 'POD reference', 'text'],
+  ['podDate', 'POD received', 'date'],
+  ['grvRef', 'GRV reference', 'text'],
+  ['grvDate', 'GRV received', 'date'],
+  ['invoice', 'Invoice number', 'text'],
+  ['amount', 'Invoice gross amount (R)', 'number'],
+  ['submitted', 'Invoice submitted', 'date'],
+  ['approved', 'Invoice approved', 'date'],
+  ['due', 'Payment due', 'date'],
+  ['received', 'Amount received (R)', 'number'],
+  ['paymentRef', 'Payment reference', 'text'],
+  ['paid', 'Full payment date', 'date'],
+  ['owner', 'Responsible person', 'text'],
+  ['notes', 'Notes / exceptions', 'text']
+];
+
+const money = n => Number(n).toLocaleString(
+  'en-ZA',
+  { style: 'currency', currency: 'ZAR' }
+);
+
+const days = (a, b) => a && b
+  ? (Date.parse(b) - Date.parse(a)) / 86400000
+  : null;
+
+function persist() {
+  try {
+    localStorage.setItem(
+      key,
+      JSON.stringify({ rows, audit, credit })
+    );
+    return true;
+  } catch {
+    alert('Storage unavailable. Export your records before closing.');
+    return false;
+  }
+}
+
+function complete(r, k) {
+  if (k === 'paid') {
+    return !!r.paid &&
+      Number(r.amount) > 0 &&
+      Number(r.received) >= Number(r.amount);
+  }
+
+  return !!r[k];
+}
+
+function next(r) {
+  return stages.find(
+    ([k]) => !complete(r, k)
+  )?.[1] || 'Closed';
+}
+
+function bar(r) {
+  return '<div class="bar">' +
+    stages.map(([k, t]) =>
+      `<i class="${complete(r, k) ? 'done' : ''}"
+          title="${t}"></i>`
+    ).join('') +
+    '</div>';
+}
+
+function metric(t, v) {
+  return `
+    <div class="metric">
+      <small>${t}</small>
+      <strong>${v}</strong>
+    </div>
+  `;
+}
+
+function table(headers, body) {
+  return `
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr>
+            ${headers.map(h => `<th>${h}</th>`).join('')}
+          </tr>
+        </thead>
+        <tbody>
+          ${body || `<tr><td colspan="${headers.length}">
+            No records yet.
+          </td></tr>`}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+// Main application
+
+function render() {
+
+  const tabs = [
+    'Dashboard',
+    'Deliveries',
+    'Documents',
+    'Invoices',
+    'Exceptions',
+    'Credit',
+    'SOP analytics',
+    'Audit trail'
+  ];
+
+  $('nav').innerHTML = tabs.map(t => `
+    <button class="${tab === t ? 'active' : ''}"
+            data-tab="${t}">
+      ${t}
+    </button>
+  `).join('');
+
+  let delivered = rows.filter(r => r.deliveryDate);
+
+  let invoiced = delivered.filter(r => r.submitted);
+
+  let p = $('page');
+
+  // Executive dashboard
+
+  if (tab === 'Dashboard') {
+
+    p.innerHTML = `
+      <h2>Management overview</h2>
+
+      <div class="panel">
+        <h3>Reported November 2026 performance</h3>
+
+        <div class="grid">
+          ${metric('Completed deliveries', 19)}
+          ${metric('Invoiced', 17)}
+          ${metric('Awaiting invoice', 2)}
+          ${metric('Invoice conversion', '89.47%')}
+        </div>
+
+        <div class="bar">
+          <i class="done" style="flex:17"></i>
+          <i style="flex:2;background:#85878A"></i>
+        </div>
+
+        <p>17 invoiced · 2 outstanding</p>
+
+        <small>
+          Client invoice approval status remains unverified.
+        </small>
+      </div>
+
+      <div class="panel">
+        <h3>December 2026</h3>
+        <div class="grid">
+          ${metric('Reported deliveries', 2)}
+          ${metric('November backlog', 2)}
+        </div>
+        <small>December invoicing status unconfirmed.</small>
+      </div>
+
+      <h3>Local demonstration register</h3>
+
+      <div class="grid">
+        ${metric('Completed', delivered.length)}
+        ${metric('Submitted', invoiced.length)}
+        ${metric(
+          'Awaiting invoice',
+          delivered.length - invoiced.length
+        )}
+        ${metric(
+          'Conversion',
+          delivered.length
+            ? (100 * invoiced.length /
+               delivered.length).toFixed(2) + '%'
+            : '—'
+        )}
+      </div>
+
+      <button class="primary" onclick="edit()">
+        + Register delivery
+      </button>
+    `;
+
     return;
   }
 
-  if (editingId !== null) {
-    const index = deliveries.findIndex(
-      item => item.id === editingId
+  // Supplier credit utilisation
+
+  if (tab === 'Credit') {
+
+    p.innerHTML = `
+      <h2>Supplier credit scenario</h2>
+
+      <div class="grid">
+        ${metric('Statement balance', money(credit.balance))}
+        ${metric('Working limit', money(credit.limit))}
+        ${metric(
+          'Estimated headroom',
+          money(credit.limit - credit.balance)
+        )}
+        ${metric(
+          'Utilisation',
+          (100 * credit.balance / credit.limit).toFixed(2) + '%'
+        )}
+      </div>
+
+      <div class="panel">
+
+        <h3>Credit extension scenario</h3>
+
+        <p>
+          Proposed limit: ${money(credit.proposed)}
+        </p>
+
+        <p>
+          Estimated headroom:
+          ${money(credit.proposed - credit.balance)}
+        </p>
+
+        <p>
+          Proposed utilisation:
+          ${(100 * credit.balance / credit.proposed).toFixed(2)}%
+        </p>
+
+        <small>
+          Reported 3 December 2026.
+          Credit limit unverified; excludes commitments.
+          This is not a reconciled supplier ledger.
+        </small>
+
+        <form id="creditForm" class="grid"
+              style="margin-top:20px">
+
+          ${['balance', 'limit', 'proposed'].map(k => `
+            <label>
+              ${k}
+              <input name="${k}"
+                     type="number"
+                     min="${k === 'balance' ? 0 : 1}"
+                     step="0.01"
+                     required
+                     value="${credit[k]}">
+            </label>
+          `).join('')}
+
+          <button class="primary">
+            Update scenario
+          </button>
+
+        </form>
+
+      </div>
+    `;
+
+    $('creditForm').onsubmit = e => {
+      e.preventDefault();
+
+      credit = Object.fromEntries(
+        [...new FormData(e.target)].map(
+          ([k, v]) => [k, Number(v)]
+        )
+      );
+
+      persist();
+      render();
+    };
+
+    return;
+  }
+
+  // SOP performance measurement
+
+  if (tab === 'SOP analytics') {
+
+    let pairs = stages.slice(1).map(([k, t], i) => [
+      stages[i][0],
+      k,
+      stages[i][1] + ' → ' + t
+    ]);
+
+    pairs.push([
+      'orderDate',
+      'paid',
+      'Total order → payment'
+    ]);
+
+    p.innerHTML = `
+      <h2>SOP cycle time</h2>
+
+      <div class="panel">
+        ${table(
+          ['Stage', 'Average calendar days', 'Measured records'],
+
+          pairs.map(([a, b, t]) => {
+
+            let vals = rows
+              .filter(r => complete(r, a) && complete(r, b))
+              .map(r => days(r[a], r[b]))
+              .filter(n => n !== null && n >= 0);
+
+            return `
+              <tr>
+                <td>${t}</td>
+                <td>
+                  ${vals.length
+                    ? (vals.reduce((a, b) => a + b, 0) /
+                       vals.length).toFixed(1)
+                    : '—'}
+                </td>
+                <td>${vals.length}</td>
+              </tr>
+            `;
+
+          }).join('')
+        )}
+
+        <p class="muted">
+          Missing dates excluded.
+          Open transactions appear in Exceptions.
+        </p>
+
+      </div>
+    `;
+
+    return;
+  }
+
+  // Activity history
+
+  if (tab === 'Audit trail') {
+
+    p.innerHTML = `
+      <h2>Local activity history</h2>
+
+      <div class="panel">
+
+        ${table(
+          ['Time', 'Reference', 'Action'],
+
+          audit.map(a => `
+            <tr>
+              <td>${esc(a.time)}</td>
+              <td>${esc(a.ref)}</td>
+              <td>${esc(a.action)}</td>
+            </tr>
+          `).join('')
+        )}
+
+        <small>
+          Local demonstration history.
+          Not a tamper-proof audit trail.
+        </small>
+
+      </div>
+    `;
+
+    return;
+  }
+
+  // Delivery register, documents, invoices and exceptions
+
+  let list = tab === 'Exceptions'
+    ? rows.filter(r => next(r) !== 'Closed')
+    : rows;
+
+  p.innerHTML = `
+    <h2>${tab}</h2>
+
+    <div class="panel">
+
+      <div class="toolbar">
+
+        <button class="primary" onclick="edit()">
+          + Register delivery
+        </button>
+
+        <button onclick="exportCSV()">
+          Export CSV
+        </button>
+
+        <input id="search"
+               placeholder="Search reference or PO">
+
+      </div>
+
+      <div id="records"></div>
+
+    </div>
+  `;
+
+  function draw() {
+
+    let q = $('search').value.toLowerCase();
+
+    $('records').innerHTML = table(
+      [
+        'Reference',
+        'Details',
+        'Progress / next stage',
+        'Action'
+      ],
+
+      list.filter(r =>
+        [r.ref, r.po, r.destination].some(
+          v => String(v || '').toLowerCase().includes(q)
+        )
+      ).map(r => `
+
+        <tr>
+
+          <td>
+            <b>${esc(r.ref)}</b>
+          </td>
+
+          <td>
+
+            ${tab === 'Documents'
+
+              ? `POD: ${esc(r.podRef || r.pod || 'Pending')}
+                 <br>
+                 GRV: ${esc(r.grvRef || r.grv || 'Pending')}`
+
+              : tab === 'Invoices'
+
+                ? `${esc(r.invoice || 'Not recorded')}
+                   <br>
+                   ${r.amount ? money(r.amount) : '—'}
+                   · Received ${money(r.received || 0)}`
+
+                : `${esc(r.destination || '—')}
+                   <br>
+                   ${esc(r.deliveryDate || r.plannedDate || '—')}`
+            }
+
+          </td>
+
+          <td>
+            ${bar(r)}
+            ${esc(next(r))}
+          </td>
+
+          <td>
+            <button data-id="${esc(r.id)}">
+              Update progress
+            </button>
+          </td>
+
+        </tr>
+
+      `).join('')
     );
-    if (index >= 0) {
-      deliveries[index] = {id:editingId, ...data};
-    }
+  }
+
+  $('search').oninput = draw;
+
+  draw();
+}
+
+// Register or update transaction
+
+function edit(id) {
+
+  editing = rows.find(
+    r => String(r.id) === String(id)
+  ) || null;
+
+  $('fields').innerHTML = fields.map(([k, t, type]) => `
+
+    <label>
+
+      ${t}
+
+      <input name="${k}"
+             type="${type}"
+             ${k === 'ref' ? 'required' : ''}
+             ${type === 'number' ? 'min="0" step="0.01"' : ''}
+             value="${esc(editing?.[k] ?? '')}">
+
+    </label>
+
+  `).join('');
+
+  $('err').textContent = '';
+
+  $('editor').showModal();
+}
+
+$('form').onsubmit = e => {
+
+  e.preventDefault();
+
+  let r = Object.fromEntries(new FormData(e.target));
+
+  r.ref = r.ref.trim();
+
+  let error = '';
+
+  if (!r.ref) {
+    error = 'Reference required.';
+  }
+
+  if (rows.some(x =>
+    x !== editing &&
+    String(x.ref).toLowerCase() === r.ref.toLowerCase()
+  )) {
+    error = 'Duplicate reference.';
+  }
+
+  let dates = stages.map(([k]) => r[k]).filter(Boolean);
+
+  if (dates.some((d, i) => i && d < dates[i - 1])) {
+    error = 'Stage dates must be chronological.';
+  }
+
+  if (r.paid && (
+    !r.amount ||
+    Number(r.amount) <= 0 ||
+    Number(r.received) < Number(r.amount)
+  )) {
+    error = 'Full payment requires an invoice amount and sufficient receipts.';
+  }
+
+  if (error) {
+    $('err').textContent = error;
+    return;
+  }
+
+  let record = {
+    ...editing,
+    ...r,
+    id: editing?.id || crypto.randomUUID()
+  };
+
+  if (editing) {
+    rows[rows.indexOf(editing)] = record;
   } else {
-    deliveries.unshift({id:Date.now(), ...data});
+    rows.push(record);
   }
 
-  save();
+  audit.unshift({
+    time: new Date().toISOString(),
+    ref: r.ref,
+    action: editing
+      ? 'Updated transaction'
+      : 'Registered transaction'
+  });
+
+  persist();
+
+  $('editor').close();
+
   render();
-  closeEditor();
 };
 
-$("deleteBtn").onclick = () => {
-  if (
-    editingId !== null &&
-    confirm("Delete this fictional delivery record?")
-  ) {
-    deliveries = deliveries.filter(
-      item => item.id !== editingId
-    );
-    save();
+// Navigation
+
+$('nav').onclick = e => {
+
+  if (e.target.dataset.tab) {
+    tab = e.target.dataset.tab;
     render();
-    closeEditor();
   }
+
 };
 
-$("exportBtn").onclick = () => {
-  const fields = [
-    "ref", "date", "destination", "transporter",
-    "status", "pod", "grv"
-  ];
+$('page').onclick = e => {
 
-  const csv = [
-    fields.join(","),
-    ...deliveries.map(item =>
-      fields.map(field =>
-        '"' + String(item[field]).replace(/"/g, '""') + '"'
-      ).join(",")
+  if (e.target.dataset.id) {
+    edit(e.target.dataset.id);
+  }
+
+};
+
+// Export transaction register
+
+function exportCSV() {
+
+  let keys = fields.map(f => f[0]);
+
+  let quote = v => '"' +
+    String(v ?? '')
+      .replace(/^[=+@-]/, "'$&")
+      .replace(/"/g, '""') +
+    '"';
+
+  let csv = [
+    keys.join(','),
+    ...rows.map(r =>
+      keys.map(k => quote(r[k])).join(',')
     )
-  ].join("\r\n");
+  ].join('\r\n');
 
-  const blob = new Blob(
-    [csv],
-    {type:"text/csv;charset=utf-8"}
+  let u = URL.createObjectURL(
+    new Blob([csv], { type: 'text/csv' })
   );
 
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
+  let a = document.createElement('a');
 
-  link.href = url;
-  link.download = "flowtrack-demo.csv";
-  link.click();
+  a.href = u;
+  a.download = 'flowtrack-transactions.csv';
+  a.click();
 
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-};
+  setTimeout(() => URL.revokeObjectURL(u), 1000);
+}
 
 render();
+
 </script>
 
 </body>
