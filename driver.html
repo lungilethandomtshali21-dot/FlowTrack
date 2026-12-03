@@ -5,9 +5,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#303236">
-<title>FlowTrack | Driver Portal</title>
+
+<title>FlowTrack | Driver Operations</title>
 
 <style>
+
 :root {
   --orange: #B64E24;
   --charcoal: #303236;
@@ -17,7 +19,9 @@
   --green: #397653;
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -28,34 +32,36 @@ body {
 }
 
 header {
-  background: #303236;
-  color: white;
-  padding: 28px 22px;
-  border-bottom: 4px solid var(--orange);
   position: relative;
   overflow: hidden;
+  background: linear-gradient(120deg,#303236,#464749);
+  color: white;
+  padding: 30px 24px;
+  border-bottom: 4px solid var(--orange);
 }
 
 header h1 {
-  font-size: 34px;
-  letter-spacing: -1.5px;
-  margin: 8px 0;
   position: relative;
+  margin: 8px 0;
+  font-size: 38px;
+  letter-spacing: -2px;
 }
 
-header h1 span { color: #E28B60; }
+header h1 span {
+  color: #E28B60;
+}
 
 header p {
-  color: #D2D2D2;
   position: relative;
+  color: #D5D5D5;
   margin: 5px 0;
 }
 
 .eyebrow {
-  font-size: 10px;
-  letter-spacing: 2px;
-  color: #D2D2D2;
   position: relative;
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  color: #E4D6CE;
 }
 
 #ash {
@@ -64,11 +70,11 @@ header p {
   top: 0;
   width: 55%;
   height: 100%;
-  opacity: .55;
+  opacity: .65;
 }
 
 main {
-  max-width: 540px;
+  max-width: 620px;
   margin: auto;
   padding: 18px;
 }
@@ -79,14 +85,21 @@ main {
   border-radius: 12px;
   padding: 20px;
   margin-bottom: 16px;
-  box-shadow: 0 3px 14px #00000006;
+  box-shadow: 0 3px 12px #00000006;
 }
 
-h2, h3 { margin-top: 0; }
+h2, h3 {
+  margin-top: 0;
+}
 
-h2 { font-size: 21px; }
+h2 {
+  font-size: 23px;
+  letter-spacing: -.5px;
+}
 
-h3 { font-size: 16px; }
+h3 {
+  font-size: 17px;
+}
 
 small, .muted {
   color: #68696C;
@@ -96,7 +109,7 @@ small, .muted {
 label {
   display: block;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 650;
   margin: 14px 0 6px;
 }
 
@@ -109,21 +122,24 @@ input, select, textarea {
   border-radius: 7px;
 }
 
-input:focus, textarea:focus, select:focus {
+input:focus, select:focus, textarea:focus {
   outline: 2px solid #D97B50;
   outline-offset: 1px;
 }
 
-button {
+button, .link {
+  display: block;
   width: 100%;
-  border: none;
+  padding: 15px;
+  margin-top: 12px;
+  border: 0;
   border-radius: 8px;
   background: var(--orange);
   color: white;
   font: inherit;
   font-weight: 650;
-  padding: 16px;
-  margin-top: 12px;
+  text-align: center;
+  text-decoration: none;
   cursor: pointer;
 }
 
@@ -131,7 +147,7 @@ button.secondary {
   background: var(--charcoal);
 }
 
-button.outline {
+button.outline, .link.outline {
   color: var(--charcoal);
   background: white;
   border: 1px solid var(--line);
@@ -142,13 +158,35 @@ button:disabled {
   cursor: not-allowed;
 }
 
+.nav {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 7px;
+  margin-bottom: 18px;
+}
+
+.nav button {
+  margin: 0;
+  padding: 12px 5px;
+  font-size: 12px;
+  background: white;
+  color: var(--charcoal);
+  border: 1px solid var(--line);
+}
+
+.nav button.active {
+  background: var(--orange);
+  color: white;
+  border-color: var(--orange);
+}
+
 .status {
   display: inline-block;
   border-radius: 20px;
   background: #F5E2D7;
   color: #98421D;
-  font-size: 12px;
   padding: 7px 12px;
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -174,7 +212,7 @@ button:disabled {
 .progress {
   display: flex;
   gap: 5px;
-  margin: 18px 0;
+  margin: 20px 0;
 }
 
 .progress div {
@@ -196,7 +234,7 @@ button:disabled {
 
 .event {
   position: relative;
-  padding-bottom: 22px;
+  padding-bottom: 24px;
 }
 
 .event::before {
@@ -216,38 +254,52 @@ button:disabled {
 
 .event strong {
   display: block;
-  margin-bottom: 4px;
+  margin-bottom: 5px;
 }
 
 .nfc {
   background: #F4E8E1;
   border: 1px solid #E6C9B9;
-  border-radius: 9px;
-  padding: 15px;
+  border-radius: 10px;
+  padding: 16px;
   margin-bottom: 16px;
 }
 
 .nfc strong {
   color: var(--orange);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+}
+
+.nfc h3 {
+  margin: 8px 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 10px;
 }
 
 .metric {
   background: #F2F1EF;
   padding: 15px;
   border-radius: 8px;
-  margin-top: 15px;
+  border-top: 3px solid var(--orange);
+  margin-bottom: 10px;
 }
 
 .metric strong {
   display: block;
-  font-size: 28px;
-  margin-top: 5px;
+  font-size: 24px;
+  margin-top: 7px;
+  letter-spacing: -.7px;
 }
 
 .message {
-  padding: 12px;
-  border-radius: 6px;
-  margin-top: 12px;
+  padding: 14px;
+  border-radius: 7px;
+  margin-bottom: 15px;
   background: #E4EFE8;
   color: #285C3C;
 }
@@ -257,14 +309,30 @@ button:disabled {
   color: #9B3124;
 }
 
+.history-item {
+  border-bottom: 1px solid var(--line);
+  padding: 16px 0;
+}
+
+.history-item:last-child {
+  border-bottom: 0;
+}
+
+.history-item h3 {
+  margin-bottom: 7px;
+}
+
 footer {
   text-align: center;
-  padding: 20px;
+  padding: 24px;
   color: #68696C;
   font-size: 11px;
 }
 
-[hidden] { display: none !important; }
+[hidden] {
+  display: none !important;
+}
+
 </style>
 </head>
 
@@ -285,339 +353,485 @@ footer {
 
   <p>Driver Operations Portal</p>
 
+  <small style="position:relative;color:#E4B59D">
+    CONNECTED LOGISTICS · NFC TECHNOLOGY
+  </small>
+
 </header>
 
 <main>
+
+  <div class="nav">
+
+    <button class="active" data-page="operations">
+      My Load
+    </button>
+
+    <button data-page="history">
+      History
+    </button>
+
+    <button data-page="exceptions">
+      Exceptions
+    </button>
+
+  </div>
 
   <div class="nfc">
 
     <strong>NFC IDENTIFICATION</strong>
 
-    <p id="tagDisplay">No tag identified</p>
+    <h3 id="tagDisplay">
+      No tag identified
+    </h3>
 
     <small id="tagStatus">
-      Open this portal using your assigned NFC tag.
+      Open FlowTrack using your assigned NFC tag.
     </small>
 
   </div>
 
-  <section class="card" id="setup">
-
-    <h2>Register assigned load</h2>
-
-    <form id="setupForm">
-
-      <label>Delivery reference</label>
-      <input name="reference"
-             placeholder="FT-0001"
-             required>
-
-      <label>Driver reference</label>
-      <input name="driver"
-             placeholder="DRV-001"
-             required>
-
-      <label>Vehicle registration</label>
-      <input name="vehicle"
-             placeholder="Vehicle registration"
-             required>
-
-      <label>NFC tag reference</label>
-      <input name="tag"
-             id="tagInput"
-             placeholder="FT-NFC-001"
-             required>
-
-      <label>Material / product</label>
-      <input name="material"
-             placeholder="Fly ash"
-             required>
-
-      <label>Collection point</label>
-      <input name="collection"
-             placeholder="Loading location"
-             required>
-
-      <label>Delivery destination</label>
-      <input name="destination"
-             placeholder="Receiving location"
-             required>
-
-      <label>Scheduled tonnes</label>
-      <input name="scheduledTons"
-             type="number"
-             min="0.01"
-             step="0.01"
-             required>
-
-      <button type="submit">
-        Register load
-      </button>
-
-    </form>
-
-  </section>
-
-  <section class="card" id="loadCard" hidden>
-
-    <small>ASSIGNED DELIVERY</small>
-
-    <h2 id="loadReference"></h2>
-
-    <span class="status" id="status"></span>
-
-    <div class="progress" id="progress">
-      <div></div>
-      <div></div>
-      <div></div>
-      <div></div>
-    </div>
-
-    <div class="detail">
-      <span>Driver</span>
-      <span id="driver"></span>
-    </div>
-
-    <div class="detail">
-      <span>Vehicle</span>
-      <span id="vehicle"></span>
-    </div>
-
-    <div class="detail">
-      <span>Material</span>
-      <span id="material"></span>
-    </div>
-
-    <div class="detail">
-      <span>Collection</span>
-      <span id="collection"></span>
-    </div>
-
-    <div class="detail">
-      <span>Destination</span>
-      <span id="destination"></span>
-    </div>
-
-    <div class="detail">
-      <span>Scheduled tonnes</span>
-      <span id="scheduledTons"></span>
-    </div>
-
-    <div class="detail">
-      <span>NFC tag</span>
-      <span id="assignedTag"></span>
-    </div>
-
-  </section>
-
-  <section class="card" id="actionCard" hidden>
-
-    <h3>Delivery actions</h3>
-
-    <div id="loadingSection">
-
-      <label>Actual loaded tonnes</label>
-
-      <input id="loadedTons"
-             type="number"
-             min="0.01"
-             step="0.01"
-             placeholder="Enter weighbridge tonnes">
-
-      <label>Loading ticket reference</label>
-
-      <input id="loadingTicket"
-             placeholder="Weighbridge ticket number">
-
-      <button id="loadingButton">
-        Confirm loading
-      </button>
-
-    </div>
-
-    <div id="dispatchSection" hidden>
-
-      <p>Confirm departure once loading is complete
-         and the vehicle is stationary.</p>
-
-      <button id="dispatchButton">
-        Confirm dispatch
-      </button>
-
-    </div>
-
-    <div id="deliverySection" hidden>
-
-      <label>Actual delivered tonnes</label>
-
-      <input id="deliveredTons"
-             type="number"
-             min="0.01"
-             step="0.01">
-
-      <label>POD reference</label>
-
-      <input id="podReference"
-             placeholder="Delivery note or POD number">
-
-      <label>Receiving representative reference</label>
-
-      <input id="receiver"
-             placeholder="Receiving employee reference">
-
-      <button id="deliveryButton">
-        Confirm delivery
-      </button>
-
-    </div>
-
-    <div id="completedSection" hidden>
-
-      <div class="message">
-        Driver delivery confirmation recorded.
-        Awaiting independent receiving verification.
-      </div>
-
-      <button class="secondary" id="exportButton">
-        Export delivery confirmation
-      </button>
-
-    </div>
-
-  </section>
-
-  <section class="card" id="timelineCard" hidden>
-
-    <h3>Transaction timeline</h3>
-
-    <div class="timeline">
-
-      <div class="event" id="eventRegistered">
-        <strong>Load registered</strong>
-        <small id="registeredTime">Pending</small>
-      </div>
-
-      <div class="event" id="eventLoaded">
-        <strong>Loading confirmed</strong>
-        <small id="loadedTime">Pending</small>
-      </div>
-
-      <div class="event" id="eventDispatched">
-        <strong>Dispatch confirmed</strong>
-        <small id="dispatchTime">Pending</small>
-      </div>
-
-      <div class="event" id="eventDelivered">
-        <strong>Delivery confirmed</strong>
-        <small id="deliveryTime">Pending</small>
-      </div>
-
-      <div class="event">
-        <strong>Receiving verification</strong>
-        <small>Awaiting authorised receiver</small>
-      </div>
-
-    </div>
-
-    <div class="metric">
-
-      <small>Transit duration</small>
-
-      <strong id="transitTime">—</strong>
-
-    </div>
-
-    <div class="metric">
-
-      <small>Tonnage variance</small>
-
-      <strong id="variance">—</strong>
-
-    </div>
-
-  </section>
-
-  <section class="card" id="incidentCard" hidden>
-
-    <h3>Report an operational exception</h3>
-
-    <label>Exception category</label>
-
-    <select id="incidentType">
-
-      <option value="">Select category</option>
-      <option>Loading delay</option>
-      <option>Vehicle breakdown</option>
-      <option>Traffic delay</option>
-      <option>Site access delay</option>
-      <option>Offloading delay</option>
-      <option>Tonnage discrepancy</option>
-      <option>Missing documentation</option>
-      <option>Delivery rejected</option>
-      <option>Other</option>
-
-    </select>
-
-    <label>Additional details</label>
-
-    <textarea id="incidentNotes"
-              rows="3"
-              placeholder="Describe the operational exception">
-    </textarea>
-
-    <button class="secondary" id="incidentButton">
-      Record exception
-    </button>
-
-    <div id="incidentList"></div>
-
-  </section>
-
   <div id="message" role="status" hidden></div>
 
-  <button class="outline" id="newLoad" hidden>
-    Register another load
-  </button>
+  <section id="operationsPage">
 
-  <button class="outline"
-          onclick="location.href='./index.html'">
+    <section class="card" id="setup">
+
+      <h2>Register assigned load</h2>
+
+      <form id="setupForm">
+
+        <label>Delivery reference</label>
+
+        <input name="reference"
+               placeholder="FT-0001"
+               required>
+
+        <label>Purchase order reference</label>
+
+        <input name="po"
+               placeholder="Purchase order number">
+
+        <label>Driver reference</label>
+
+        <input name="driver"
+               placeholder="DRV-001"
+               required>
+
+        <label>Vehicle registration</label>
+
+        <input name="vehicle"
+               placeholder="Vehicle registration"
+               required>
+
+        <label>Trailer registration</label>
+
+        <input name="trailer"
+               placeholder="Trailer registration">
+
+        <label>NFC tag reference</label>
+
+        <input name="tag"
+               id="tagInput"
+               placeholder="FT-NFC-001"
+               required>
+
+        <label>Material / product</label>
+
+        <input name="material"
+               placeholder="Material name"
+               required>
+
+        <label>Collection point</label>
+
+        <input name="collection"
+               placeholder="Loading location"
+               required>
+
+        <label>Delivery destination</label>
+
+        <input name="destination"
+               placeholder="Receiving location"
+               required>
+
+        <label>Scheduled tonnes</label>
+
+        <input name="scheduledTons"
+               type="number"
+               min="0.01"
+               step="0.01"
+               required>
+
+        <label>Scheduled delivery date</label>
+
+        <input name="scheduledDate"
+               type="date"
+               required>
+
+        <button type="submit">
+          Register load
+        </button>
+
+      </form>
+
+    </section>
+
+    <section class="card" id="loadCard" hidden>
+
+      <small>ASSIGNED DELIVERY</small>
+
+      <h2 id="loadReference"></h2>
+
+      <span class="status" id="status"></span>
+
+      <div class="progress" id="progress">
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+      </div>
+
+      <div id="loadDetails"></div>
+
+    </section>
+
+    <section class="card" id="actionCard" hidden>
+
+      <h3>Delivery actions</h3>
+
+      <div id="collectionSection">
+
+        <p>
+          Confirm arrival at the collection point.
+        </p>
+
+        <button id="collectionButton">
+          Arrived at collection point
+        </button>
+
+      </div>
+
+      <div id="loadingSection" hidden>
+
+        <label>Actual loaded tonnes</label>
+
+        <input id="loadedTons"
+               type="number"
+               min="0.01"
+               step="0.01"
+               placeholder="Weighbridge tonnes">
+
+        <label>Loading ticket reference</label>
+
+        <input id="loadingTicket"
+               placeholder="Weighbridge ticket number">
+
+        <button id="loadingButton">
+          Confirm loading
+        </button>
+
+      </div>
+
+      <div id="dispatchSection" hidden>
+
+        <p>
+          Confirm departure once loading is complete
+          and the vehicle is stationary.
+        </p>
+
+        <button id="dispatchButton">
+          Confirm dispatch
+        </button>
+
+      </div>
+
+      <div id="arrivalSection" hidden>
+
+        <p>
+          Confirm arrival once the vehicle is safely
+          stationary at the delivery destination.
+        </p>
+
+        <button id="arrivalButton">
+          Confirm arrival at destination
+        </button>
+
+      </div>
+
+      <div id="offloadingSection" hidden>
+
+        <p>
+          Record the start of offloading.
+        </p>
+
+        <button id="offloadingButton">
+          Confirm offloading started
+        </button>
+
+      </div>
+
+      <div id="deliverySection" hidden>
+
+        <label>Actual delivered tonnes</label>
+
+        <input id="deliveredTons"
+               type="number"
+               min="0.01"
+               step="0.01">
+
+        <label>Receiving ticket reference</label>
+
+        <input id="receivingTicket"
+               placeholder="Receiving weighbridge ticket">
+
+        <label>POD reference, if available</label>
+
+        <input id="podReference"
+               placeholder="Delivery note or POD number">
+
+        <label>Receiving representative reference</label>
+
+        <input id="receiver"
+               placeholder="Receiving employee reference">
+
+        <label>Delivery notes</label>
+
+        <textarea id="deliveryNotes"
+                  rows="3"
+                  placeholder="Additional delivery information">
+        </textarea>
+
+        <button id="deliveryButton">
+          Confirm completed delivery
+        </button>
+
+      </div>
+
+      <div id="completedSection" hidden>
+
+        <div class="message">
+
+          Delivery confirmation recorded.
+          Awaiting independent receiving verification.
+
+        </div>
+
+        <button class="secondary" id="exportButton">
+          Export delivery confirmation
+        </button>
+
+      </div>
+
+    </section>
+
+    <section class="card" id="metricsCard" hidden>
+
+      <h3>Operational performance</h3>
+
+      <div class="grid">
+
+        <div class="metric">
+          <small>Loading turnaround</small>
+          <strong id="loadingTime">—</strong>
+        </div>
+
+        <div class="metric">
+          <small>Transit duration</small>
+          <strong id="transitTime">—</strong>
+        </div>
+
+        <div class="metric">
+          <small>Site waiting time</small>
+          <strong id="waitingTime">—</strong>
+        </div>
+
+        <div class="metric">
+          <small>Offloading duration</small>
+          <strong id="offloadingTime">—</strong>
+        </div>
+
+        <div class="metric">
+          <small>Total delivery cycle</small>
+          <strong id="cycleTime">—</strong>
+        </div>
+
+        <div class="metric">
+          <small>Tonnage variance</small>
+          <strong id="variance">—</strong>
+        </div>
+
+      </div>
+
+    </section>
+
+    <section class="card" id="timelineCard" hidden>
+
+      <h3>Transaction timeline</h3>
+
+      <div class="timeline" id="timeline"></div>
+
+    </section>
+
+    <button class="outline" id="newLoad" hidden>
+      Register another load
+    </button>
+
+  </section>
+
+  <section id="historyPage" hidden>
+
+    <section class="card">
+
+      <h2>Delivery history</h2>
+
+      <div class="grid">
+
+        <div class="metric">
+
+          <small>Total loads</small>
+
+          <strong id="totalLoads">0</strong>
+
+        </div>
+
+        <div class="metric">
+
+          <small>Completed loads</small>
+
+          <strong id="completedLoads">0</strong>
+
+        </div>
+
+      </div>
+
+      <div id="historyList"></div>
+
+      <button class="secondary" id="exportAll">
+        Export delivery history
+      </button>
+
+    </section>
+
+  </section>
+
+  <section id="exceptionsPage" hidden>
+
+    <section class="card" id="incidentCard">
+
+      <h2>Operational exceptions</h2>
+
+      <p class="muted" id="incidentLoad"></p>
+
+      <label>Exception category</label>
+
+      <select id="incidentType">
+
+        <option value="">Select category</option>
+
+        <option>Loading delay</option>
+
+        <option>Vehicle breakdown</option>
+
+        <option>Traffic delay</option>
+
+        <option>Site access delay</option>
+
+        <option>Offloading delay</option>
+
+        <option>Tonnage discrepancy</option>
+
+        <option>Missing documentation</option>
+
+        <option>Delivery rejected</option>
+
+        <option>Other</option>
+
+      </select>
+
+      <label>Priority</label>
+
+      <select id="incidentPriority">
+
+        <option>Low</option>
+
+        <option selected>Medium</option>
+
+        <option>High</option>
+
+        <option>Critical</option>
+
+      </select>
+
+      <label>Additional details</label>
+
+      <textarea id="incidentNotes"
+                rows="4"
+                placeholder="Describe the operational exception">
+      </textarea>
+
+      <button id="incidentButton">
+        Record exception
+      </button>
+
+      <div id="incidentList"></div>
+
+    </section>
+
+  </section>
+
+  <a class="link outline" href="./index.html">
     Return to FlowTrack
-  </button>
+  </a>
 
 </main>
 
 <footer>
+
   FlowTrack · Industrial Operations
+
   <br>
+
   Driver &amp; Delivery Management
+
 </footer>
 
 <script>
 
 const $ = id => document.getElementById(id);
 
-// Subtle fly ash artwork
+// INDUSTRIAL PARTICLE ARTWORK
 
-for (let i = 0; i < 180; i++) {
+for (let i = 0; i < 200; i++) {
 
   const c = document.createElementNS(
     'http://www.w3.org/2000/svg',
     'circle'
   );
 
-  c.setAttribute('cx', (i * 73 + 19) % 300);
-  c.setAttribute('cy', (i * 47 + 11) % 130);
-  c.setAttribute('r', .4 + (i % 12) * .18);
-  c.setAttribute('fill',
+  c.setAttribute('cx',(i * 73 + 19) % 300);
+
+  c.setAttribute('cy',(i * 47 + 11) % 130);
+
+  c.setAttribute('r',.4 + (i % 12) * .18);
+
+  c.setAttribute(
+    'fill',
     ['#898989','#C6C3BE','#E1A07D'][i % 3]
   );
-  c.setAttribute('opacity', .15 + (i % 9) * .04);
+
+  c.setAttribute(
+    'opacity',
+    .12 + (i % 9) * .045
+  );
 
   $('ash').appendChild(c);
 
 }
 
-// NFC URL identification
+// NFC IDENTIFICATION
 
 const params = new URLSearchParams(location.search);
 
@@ -627,7 +841,10 @@ const scannedTag = (
 
 const validTag = /^[A-Za-z0-9_-]{1,80}$/;
 
-if (scannedTag && validTag.test(scannedTag)) {
+const invalidTag =
+  !!scannedTag && !validTag.test(scannedTag);
+
+if (scannedTag && !invalidTag) {
 
   $('tagDisplay').textContent = scannedTag;
 
@@ -640,11 +857,24 @@ if (scannedTag && validTag.test(scannedTag)) {
 
 }
 
-// Local driver records
+if (invalidTag) {
 
-const STORAGE_KEY = 'flowtrack_driver_records_v1';
+  $('tagDisplay').textContent =
+    'Invalid tag reference';
+
+  $('tagStatus').textContent =
+    'Please use a valid FlowTrack tag.';
+
+}
+
+// LOCAL TRANSACTION DATABASE
+
+const STORAGE_KEY =
+  'flowtrack_driver_records_v1';
 
 let records = [];
+
+let storageAvailable = true;
 
 try {
 
@@ -652,26 +882,27 @@ try {
     localStorage.getItem(STORAGE_KEY) || '[]'
   );
 
-  if (!Array.isArray(records)) records = [];
+  if (!Array.isArray(records)) {
+
+    throw new Error('Invalid records');
+
+  }
 
 } catch {
 
-  records = [];
+  storageAvailable = false;
 
 }
 
-let load = [...records].reverse().find(r =>
-
-  !r.deliveredAt &&
-  (!scannedTag || r.tag === scannedTag)
-
-) || [...records].reverse().find(r =>
-
-  !scannedTag || r.tag === scannedTag
-
-) || null;
-
 function save() {
+
+  if (!storageAvailable) {
+
+    notify('Transaction storage is unavailable.',true);
+
+    return false;
+
+  }
 
   try {
 
@@ -684,7 +915,7 @@ function save() {
 
   } catch {
 
-    notify('Unable to save on this device.', true);
+    notify('Unable to save transaction.',true);
 
     return false;
 
@@ -692,7 +923,27 @@ function save() {
 
 }
 
-function notify(text, error = false) {
+function visibleRecords() {
+
+  if (invalidTag) return [];
+
+  return records.filter(r =>
+    !scannedTag || r.tag === scannedTag
+  );
+
+}
+
+let load = [...visibleRecords()].reverse().find(
+  r => !r.deliveredAt
+) || [...visibleRecords()].reverse()[0] || null;
+
+function now() {
+
+  return new Date().toISOString();
+
+}
+
+function notify(text,error=false) {
 
   $('message').hidden = false;
 
@@ -703,24 +954,18 @@ function notify(text, error = false) {
 
 }
 
-function now() {
-
-  return new Date().toISOString();
-
-}
-
 function formatTime(value) {
 
   if (!value) return 'Pending';
 
   return new Date(value).toLocaleString(
     'en-ZA',
-    { timeZone: 'Africa/Johannesburg' }
+    {timeZone:'Africa/Johannesburg'}
   );
 
 }
 
-function setText(id, value) {
+function setText(id,value) {
 
   $(id).textContent = value ?? '—';
 
@@ -728,11 +973,11 @@ function setText(id, value) {
 
 function checkTag() {
 
-  if (!load) return false;
+  if (!load || invalidTag) return false;
 
   if (scannedTag && scannedTag !== load.tag) {
 
-    notify('NFC reference does not match this load.', true);
+    notify('NFC reference does not match load.',true);
 
     return false;
 
@@ -742,23 +987,121 @@ function checkTag() {
 
 }
 
-// Register load
+function updateLoad(changes,message) {
+
+  if (!checkTag()) return false;
+
+  const previous = load;
+
+  const index = records.indexOf(load);
+
+  if (index < 0) return false;
+
+  const updated = {
+    ...load,
+    ...changes
+  };
+
+  records[index] = updated;
+
+  load = updated;
+
+  if (!save()) {
+
+    records[index] = previous;
+
+    load = previous;
+
+    return false;
+
+  }
+
+  notify(message);
+
+  render();
+
+  return true;
+
+}
+
+// NAVIGATION
+
+function showPage(page) {
+
+  [
+    'operations',
+    'history',
+    'exceptions'
+  ].forEach(p => {
+
+    $(p + 'Page').hidden = p !== page;
+
+  });
+
+  document.querySelectorAll('.nav button')
+    .forEach(b => {
+
+      b.classList.toggle(
+        'active',
+        b.dataset.page === page
+      );
+
+    });
+
+  $('message').hidden = true;
+
+  render();
+
+}
+
+document.querySelectorAll('.nav button')
+  .forEach(b => {
+
+    b.onclick = () => showPage(b.dataset.page);
+
+  });
+
+// REGISTER LOAD
 
 $('setupForm').onsubmit = e => {
 
   e.preventDefault();
+
+  if (invalidTag || !storageAvailable) {
+
+    notify('Registration is unavailable.',true);
+
+    return;
+
+  }
 
   const data = Object.fromEntries(
     new FormData(e.target)
   );
 
   Object.keys(data).forEach(k => {
+
     data[k] = data[k].trim();
+
   });
 
-  if (Object.values(data).some(v => !v)) {
+  const required = [
 
-    notify('Complete all load details.', true);
+    'reference',
+    'driver',
+    'vehicle',
+    'tag',
+    'material',
+    'collection',
+    'destination',
+    'scheduledTons',
+    'scheduledDate'
+
+  ];
+
+  if (required.some(k => !data[k])) {
+
+    notify('Complete all required fields.',true);
 
     return;
 
@@ -766,7 +1109,7 @@ $('setupForm').onsubmit = e => {
 
   if (!validTag.test(data.tag)) {
 
-    notify('Invalid NFC reference.', true);
+    notify('Invalid NFC reference.',true);
 
     return;
 
@@ -774,7 +1117,7 @@ $('setupForm').onsubmit = e => {
 
   if (scannedTag && data.tag !== scannedTag) {
 
-    notify('NFC reference mismatch.', true);
+    notify('NFC reference mismatch.',true);
 
     return;
 
@@ -787,7 +1130,7 @@ $('setupForm').onsubmit = e => {
 
   )) {
 
-    notify('This delivery reference already exists.', true);
+    notify('Delivery reference already exists.',true);
 
     return;
 
@@ -799,56 +1142,116 @@ $('setupForm').onsubmit = e => {
 
   )) {
 
-    notify('This NFC tag has an unfinished load.', true);
+    notify('This NFC tag has an unfinished load.',true);
 
     return;
 
   }
 
-  load = {
+  if (records.some(r =>
+
+    String(r.vehicle).replace(/\s/g,'').toUpperCase()
+    === data.vehicle.replace(/\s/g,'').toUpperCase()
+    && !r.deliveredAt
+
+  )) {
+
+    notify('Vehicle already has an active load.',true);
+
+    return;
+
+  }
+
+  const scheduledTons = Number(data.scheduledTons);
+
+  if (!Number.isFinite(scheduledTons)
+      || scheduledTons <= 0) {
+
+    notify('Enter valid scheduled tonnes.',true);
+
+    return;
+
+  }
+
+  const record = {
 
     ...data,
+
+    scheduledTons,
 
     id: crypto.randomUUID(),
 
     registeredAt: now(),
 
+    collectionAt: null,
+
     loadedAt: null,
 
     dispatchedAt: null,
 
+    arrivedAt: null,
+
+    offloadingAt: null,
+
     deliveredAt: null,
+
+    receivingVerification: 'Pending',
 
     incidents: []
 
   };
 
-  records.push(load);
+  records.push(record);
 
-  if (save()) {
+  if (!save()) {
 
-    notify('Load registered successfully.');
+    records.pop();
+
+    return;
 
   }
+
+  load = record;
+
+  notify('Load registered successfully.');
 
   render();
 
 };
 
-// Loading confirmation
+// COLLECTION ARRIVAL
+
+$('collectionButton').onclick = () => {
+
+  if (!checkTag() || load.collectionAt
+      || load.loadedAt) return;
+
+  updateLoad(
+
+    {collectionAt:now()},
+
+    'Collection arrival recorded.'
+
+  );
+
+};
+
+// LOADING CONFIRMATION
 
 $('loadingButton').onclick = () => {
 
-  if (!checkTag() || load.loadedAt) return;
+  if (!checkTag() || load.loadedAt
+      || !load.collectionAt) return;
 
   const tons = Number($('loadedTons').value);
 
   const ticket = $('loadingTicket').value.trim();
 
-  if (!Number.isFinite(tons) || tons <= 0 || !ticket) {
+  if (!Number.isFinite(tons)
+      || tons <= 0 || !ticket) {
 
     notify(
-      'Enter loaded tonnes and loading ticket reference.',
+      'Enter loaded tonnes and loading ticket.',
       true
     );
 
@@ -856,110 +1259,213 @@ $('loadingButton').onclick = () => {
 
   }
 
-  load.loadedTons = tons;
+  updateLoad({
 
-  load.loadingTicket = ticket;
+    loadedTons:tons,
 
-  load.loadedAt = now();
+    loadingTicket:ticket,
 
-  if (save()) notify('Loading confirmed.');
+    loadedAt:now()
 
-  render();
+  },'Loading confirmed.');
 
 };
 
-// Dispatch confirmation
+// DISPATCH CONFIRMATION
 
 $('dispatchButton').onclick = () => {
 
-  if (!checkTag()) return;
+  if (!checkTag() || !load.loadedAt
+      || load.dispatchedAt) return;
 
-  if (!load.loadedAt || load.dispatchedAt) return;
+  updateLoad(
 
-  load.dispatchedAt = now();
+    {dispatchedAt:now()},
 
-  if (save()) notify('Dispatch confirmed.');
+    'Dispatch confirmed. Load is in transit.'
 
-  render();
+  );
 
 };
 
-// Delivery confirmation
+// DESTINATION ARRIVAL
+
+$('arrivalButton').onclick = () => {
+
+  if (!checkTag() || !load.dispatchedAt
+      || load.arrivedAt) return;
+
+  updateLoad(
+
+    {arrivedAt:now()},
+
+    'Destination arrival recorded.'
+
+  );
+
+};
+
+// OFFLOADING
+
+$('offloadingButton').onclick = () => {
+
+  if (!checkTag() || !load.arrivedAt
+      || load.offloadingAt) return;
+
+  updateLoad(
+
+    {offloadingAt:now()},
+
+    'Offloading start recorded.'
+
+  );
+
+};
+
+// DELIVERY CONFIRMATION
 
 $('deliveryButton').onclick = () => {
 
-  if (!checkTag()) return;
-
-  if (!load.dispatchedAt || load.deliveredAt) return;
+  if (!checkTag() || !load.offloadingAt
+      || load.deliveredAt) return;
 
   const tons = Number($('deliveredTons').value);
 
-  const pod = $('podReference').value.trim();
-
   const receiver = $('receiver').value.trim();
 
-  if (!Number.isFinite(tons) || tons <= 0 || !pod || !receiver) {
+  const ticket = $('receivingTicket').value.trim();
+
+  const pod = $('podReference').value.trim();
+
+  if (!Number.isFinite(tons) || tons <= 0
+      || !receiver || !ticket) {
 
     notify(
-      'Enter delivered tonnes, POD and receiver reference.',
+
+      'Enter delivered tonnes, receiving ticket and receiver reference.',
+
       true
+
     );
 
     return;
 
   }
 
-  load.deliveredTons = tons;
+  const incidents = [...(load.incidents || [])];
 
-  load.podReference = pod;
+  const difference = tons - Number(load.loadedTons);
 
-  load.receiver = receiver;
+  if (Math.abs(difference) > 0.01) {
 
-  load.deliveredAt = now();
+    incidents.push({
 
-  load.receivingVerification = 'Pending';
+      type:'Tonnage discrepancy',
 
-  if (save()) notify('Driver delivery confirmation recorded.');
+      priority:'High',
 
-  render();
+      notes:
+        'Loaded versus delivered variance: ' +
+        difference.toFixed(2) + ' tonnes.',
+
+      recordedAt:now(),
+
+      status:'Open'
+
+    });
+
+  }
+
+  if (!pod) {
+
+    incidents.push({
+
+      type:'Missing documentation',
+
+      priority:'Medium',
+
+      notes:'POD reference not available at confirmation.',
+
+      recordedAt:now(),
+
+      status:'Open'
+
+    });
+
+  }
+
+  updateLoad({
+
+    deliveredTons:tons,
+
+    receivingTicket:ticket,
+
+    podReference:pod,
+
+    receiver,
+
+    deliveryNotes:$('deliveryNotes').value.trim(),
+
+    deliveredAt:now(),
+
+    receivingVerification:'Pending',
+
+    incidents
+
+  },'Driver delivery confirmation recorded.');
 
 };
 
-// Operational exceptions
+// EXCEPTION REPORTING
 
 $('incidentButton').onclick = () => {
 
-  if (!load) return;
+  if (!checkTag()) {
+
+    notify('Select or register a load first.',true);
+
+    return;
+
+  }
 
   const type = $('incidentType').value;
+
+  const priority = $('incidentPriority').value;
 
   const notes = $('incidentNotes').value.trim();
 
   if (!type || !notes) {
 
-    notify('Select an exception and enter details.', true);
+    notify('Select a category and enter details.',true);
 
     return;
 
   }
 
-  load.incidents = load.incidents || [];
+  const incidents = [
 
-  load.incidents.push({
+    ...(load.incidents || []),
 
-    type,
+    {
 
-    notes,
+      type,
 
-    recordedAt: now(),
+      priority,
 
-    status: 'Open'
+      notes,
 
-  });
+      recordedAt:now(),
 
-  if (save()) {
+      status:'Open'
 
-    notify('Operational exception recorded.');
+    }
+
+  ];
+
+  if (updateLoad(
+    {incidents},
+    'Operational exception recorded.'
+  )) {
 
     $('incidentType').value = '';
 
@@ -967,158 +1473,448 @@ $('incidentButton').onclick = () => {
 
   }
 
-  render();
-
 };
 
-// Timeline and dashboard
+// TRANSACTION STAGES
 
-function render() {
+const stages = [
 
-  $('setup').hidden = !!load;
+  ['registeredAt','Load registered'],
 
-  [
-    'loadCard',
-    'actionCard',
-    'timelineCard',
-    'incidentCard'
-  ].forEach(id => $(id).hidden = !load);
+  ['collectionAt','Arrived at collection point'],
 
-  $('newLoad').hidden = !load || !load.deliveredAt;
+  ['loadedAt','Loading confirmed'],
+
+  ['dispatchedAt','Dispatch confirmed'],
+
+  ['arrivedAt','Arrived at destination'],
+
+  ['offloadingAt','Offloading started'],
+
+  ['deliveredAt','Delivery confirmed']
+
+];
+
+function getStatus(r) {
+
+  if (r.deliveredAt)
+    return 'Delivered — verification pending';
+
+  if (r.offloadingAt)
+    return 'Offloading';
+
+  if (r.arrivedAt)
+    return 'At delivery destination';
+
+  if (r.dispatchedAt)
+    return 'In transit';
+
+  if (r.loadedAt)
+    return 'Ready for dispatch';
+
+  if (r.collectionAt)
+    return 'Awaiting loading';
+
+  return 'Awaiting collection';
+
+}
+
+// PERFORMANCE CALCULATIONS
+
+function duration(start,end,live=false) {
+
+  if (!start || (!end && !live)) return '—';
+
+  const startTime = Date.parse(start);
+
+  const endTime = end ? Date.parse(end) : Date.now();
+
+  if (!Number.isFinite(startTime)
+      || !Number.isFinite(endTime)
+      || endTime < startTime) return '—';
+
+  const minutes = Math.floor(
+    (endTime - startTime) / 60000
+  );
+
+  return Math.floor(minutes / 60) +
+    'h ' + minutes % 60 + 'm';
+
+}
+
+function updateMetrics() {
 
   if (!load) return;
 
-  setText('loadReference', load.reference);
+  setText('loadingTime',
 
-  [
-    'driver',
-    'vehicle',
-    'material',
-    'collection',
-    'destination'
-  ].forEach(k => setText(k, load[k]));
+    duration(
+      load.collectionAt,
+      load.loadedAt,
+      !load.deliveredAt
+    )
 
-  setText('scheduledTons', load.scheduledTons + ' t');
+  );
 
-  setText('assignedTag', load.tag);
+  setText('transitTime',
 
-  let stage = 1;
+    duration(
+      load.dispatchedAt,
+      load.arrivedAt || load.deliveredAt,
+      !load.deliveredAt
+    )
 
-  let status = 'Awaiting loading';
+  );
 
-  if (load.loadedAt) {
+  setText('waitingTime',
 
-    stage = 2;
+    duration(
+      load.arrivedAt,
+      load.offloadingAt,
+      !load.deliveredAt
+    )
 
-    status = 'Ready for dispatch';
+  );
 
-  }
+  setText('offloadingTime',
 
-  if (load.dispatchedAt) {
+    duration(
+      load.offloadingAt,
+      load.deliveredAt,
+      !load.deliveredAt
+    )
 
-    stage = 3;
+  );
 
-    status = 'In transit';
+  setText('cycleTime',
 
-  }
+    duration(
+      load.registeredAt,
+      load.deliveredAt,
+      true
+    )
 
-  if (load.deliveredAt) {
+  );
 
-    stage = 4;
+  if (load.deliveredAt &&
+      load.loadedTons != null &&
+      load.deliveredTons != null) {
 
-    status = 'Delivered — verification pending';
-
-  }
-
-  setText('status', status);
-
-  $('status').className =
-    stage === 4 ? 'status done' : 'status';
-
-  [...$('progress').children].forEach((el, i) => {
-
-    el.className = i < stage ? 'complete' : '';
-
-  });
-
-  $('loadingSection').hidden = stage !== 1;
-
-  $('dispatchSection').hidden = stage !== 2;
-
-  $('deliverySection').hidden = stage !== 3;
-
-  $('completedSection').hidden = stage !== 4;
-
-  if (stage === 3 && !$('deliveredTons').value) {
-
-    $('deliveredTons').value = load.loadedTons || '';
-
-  }
-
-  const events = [
-
-    ['Registered','registeredAt','registeredTime'],
-
-    ['Loaded','loadedAt','loadedTime'],
-
-    ['Dispatched','dispatchedAt','dispatchTime'],
-
-    ['Delivered','deliveredAt','deliveryTime']
-
-  ];
-
-  events.forEach(([name,key,target]) => {
-
-    setText(target, formatTime(load[key]));
-
-    $('event' + name).className =
-      load[key] ? 'event complete' : 'event';
-
-  });
-
-  updateTransit();
-
-  if (load.deliveredAt) {
-
-    const difference =
+    const variance =
       Number(load.deliveredTons) -
       Number(load.loadedTons);
 
-    setText('variance', difference.toFixed(2) + ' t');
+    setText(
+      'variance',
+      variance.toFixed(2) + ' t'
+    );
 
     $('variance').style.color =
-      Math.abs(difference) > 0.01
+      Math.abs(variance) > 0.01
       ? '#B64E24'
       : '#397653';
 
   } else {
 
-    setText('variance', '—');
+    setText('variance','—');
 
   }
 
+}
+
+// SAFE DISPLAY HELPERS
+
+function makeText(tag,text,className='') {
+
+  const el = document.createElement(tag);
+
+  el.textContent = text;
+
+  if (className) el.className = className;
+
+  return el;
+
+}
+
+function detail(label,value) {
+
+  const row = document.createElement('div');
+
+  row.className = 'detail';
+
+  row.append(
+
+    makeText('span',label),
+
+    makeText('span',value || '—')
+
+  );
+
+  return row;
+
+}
+
+// MAIN DRIVER INTERFACE
+
+function render() {
+
+  $('setup').hidden = !!load;
+
+  $('setupForm').querySelector('button').disabled =
+    invalidTag || !storageAvailable;
+
+  [
+
+    'loadCard',
+    'actionCard',
+    'metricsCard',
+    'timelineCard'
+
+  ].forEach(id => {
+
+    $(id).hidden = !load;
+
+  });
+
+  $('newLoad').hidden =
+    !load || !load.deliveredAt;
+
+  renderHistory();
+
+  renderIncidents();
+
+  if (!load) return;
+
+  setText('loadReference',load.reference);
+
+  setText('status',getStatus(load));
+
+  $('status').className = load.deliveredAt
+    ? 'status done'
+    : 'status';
+
+  $('loadDetails').replaceChildren(
+
+    detail('Purchase order',load.po),
+
+    detail('Driver',load.driver),
+
+    detail('Vehicle',load.vehicle),
+
+    detail('Trailer',load.trailer),
+
+    detail('Material',load.material),
+
+    detail('Collection',load.collection),
+
+    detail('Destination',load.destination),
+
+    detail('Scheduled date',load.scheduledDate),
+
+    detail('Scheduled tonnes',load.scheduledTons + ' t'),
+
+    detail('NFC tag',load.tag)
+
+  );
+
+  [...$('progress').children].forEach((el,i) => {
+
+    el.className =
+      load[stages[i][0]] ? 'complete' : '';
+
+  });
+
+  $('collectionSection').hidden =
+    !!load.collectionAt || !!load.loadedAt
+    || !!load.deliveredAt;
+
+  $('loadingSection').hidden =
+    !load.collectionAt || !!load.loadedAt
+    || !!load.deliveredAt;
+
+  $('dispatchSection').hidden =
+    !load.loadedAt || !!load.dispatchedAt
+    || !!load.deliveredAt;
+
+  $('arrivalSection').hidden =
+    !load.dispatchedAt || !!load.arrivedAt
+    || !!load.deliveredAt;
+
+  $('offloadingSection').hidden =
+    !load.arrivedAt || !!load.offloadingAt
+    || !!load.deliveredAt;
+
+  $('deliverySection').hidden =
+    !load.offloadingAt || !!load.deliveredAt;
+
+  $('completedSection').hidden =
+    !load.deliveredAt;
+
+  if (!$('deliverySection').hidden &&
+      !$('deliveredTons').value) {
+
+    $('deliveredTons').value =
+      load.loadedTons || '';
+
+  }
+
+  $('timeline').replaceChildren();
+
+  stages.forEach(([key,label]) => {
+
+    const item = document.createElement('div');
+
+    item.className = load[key]
+      ? 'event complete'
+      : 'event';
+
+    item.append(
+
+      makeText('strong',label),
+
+      makeText('small',formatTime(load[key]))
+
+    );
+
+    $('timeline').appendChild(item);
+
+  });
+
+  const verification =
+    document.createElement('div');
+
+  verification.className = 'event';
+
+  verification.append(
+
+    makeText('strong','Receiving verification'),
+
+    makeText('small',
+      load.receivingVerification || 'Pending'
+    )
+
+  );
+
+  $('timeline').appendChild(verification);
+
+  updateMetrics();
+
+}
+
+// DELIVERY HISTORY
+
+function renderHistory() {
+
+  const list = visibleRecords();
+
+  setText('totalLoads',list.length);
+
+  setText(
+
+    'completedLoads',
+
+    list.filter(r => r.deliveredAt).length
+
+  );
+
+  $('historyList').replaceChildren();
+
+  if (!list.length) {
+
+    $('historyList').appendChild(
+
+      makeText('p','No delivery records yet.','muted')
+
+    );
+
+  }
+
+  [...list].reverse().forEach(r => {
+
+    const item = document.createElement('div');
+
+    item.className = 'history-item';
+
+    item.append(
+
+      makeText('h3',r.reference),
+
+      makeText('p',r.material + ' · ' + r.vehicle),
+
+      makeText('p',getStatus(r),'muted'),
+
+      makeText('small',formatTime(r.registeredAt))
+
+    );
+
+    const button = makeText('button','View load');
+
+    button.className = 'outline';
+
+    button.onclick = () => {
+
+      load = r;
+
+      clearActionFields();
+
+      showPage('operations');
+
+    };
+
+    item.appendChild(button);
+
+    $('historyList').appendChild(item);
+
+  });
+
+}
+
+// EXCEPTION HISTORY
+
+function renderIncidents() {
+
+  setText(
+
+    'incidentLoad',
+
+    load ? 'Current load: ' + load.reference
+         : 'No active load selected.'
+
+  );
+
+  $('incidentButton').disabled = !load;
+
   $('incidentList').replaceChildren();
+
+  if (!load) return;
 
   (load.incidents || []).forEach(incident => {
 
     const item = document.createElement('div');
 
-    item.className = 'metric';
+    item.className = 'history-item';
 
-    const title = document.createElement('b');
+    item.append(
 
-    title.textContent = incident.type;
+      makeText('h3',incident.type),
 
-    const notes = document.createElement('p');
+      makeText('span',
+        incident.priority || 'Medium',
+        'status'
+      ),
 
-    notes.textContent = incident.notes;
+      makeText('p',incident.notes),
 
-    const time = document.createElement('small');
+      makeText('small',
+        formatTime(incident.recordedAt)
+      ),
 
-    time.textContent =
-      formatTime(incident.recordedAt);
+      makeText('p',
+        'Status: ' + (incident.status || 'Open'),
+        'muted'
+      )
 
-    item.append(title, notes, time);
+    );
 
     $('incidentList').appendChild(item);
 
@@ -1126,46 +1922,15 @@ function render() {
 
 }
 
-function updateTransit() {
+// EXPORT FUNCTIONS
 
-  if (!load || !load.dispatchedAt) {
-
-    setText('transitTime', '—');
-
-    return;
-
-  }
-
-  const end = load.deliveredAt
-    ? Date.parse(load.deliveredAt)
-    : Date.now();
-
-  const minutes = Math.max(
-    0,
-    Math.floor(
-      (end - Date.parse(load.dispatchedAt)) / 60000
-    )
-  );
-
-  setText(
-    'transitTime',
-    Math.floor(minutes / 60) + 'h ' +
-    minutes % 60 + 'm'
-  );
-
-}
-
-// Export delivery record
-
-$('exportButton').onclick = () => {
-
-  if (!load || !load.deliveredAt) return;
+function exportJSON(data,filename) {
 
   const blob = new Blob(
 
-    [JSON.stringify(load, null, 2)],
+    [JSON.stringify(data,null,2)],
 
-    { type: 'application/json' }
+    {type:'application/json'}
 
   );
 
@@ -1175,18 +1940,63 @@ $('exportButton').onclick = () => {
 
   a.href = url;
 
-  a.download =
-    'FlowTrack-' +
-    load.reference.replace(/[^a-zA-Z0-9_-]/g, '_') +
-    '.json';
+  a.download = filename;
 
   a.click();
 
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  setTimeout(() => URL.revokeObjectURL(url),1000);
+
+}
+
+$('exportButton').onclick = () => {
+
+  if (!load || !load.deliveredAt) return;
+
+  exportJSON(
+
+    load,
+
+    'FlowTrack-' +
+    load.reference.replace(/[^A-Za-z0-9_-]/g,'_') +
+    '.json'
+
+  );
 
 };
 
-// Start another load without deleting history
+$('exportAll').onclick = () => {
+
+  exportJSON(
+
+    visibleRecords(),
+
+    'FlowTrack-Delivery-History.json'
+
+  );
+
+};
+
+// REGISTER ANOTHER LOAD
+
+function clearActionFields() {
+
+  [
+
+    'loadedTons',
+    'loadingTicket',
+    'deliveredTons',
+    'receivingTicket',
+    'podReference',
+    'receiver',
+    'deliveryNotes'
+
+  ].forEach(id => {
+
+    $(id).value = '';
+
+  });
+
+}
 
 $('newLoad').onclick = () => {
 
@@ -1196,19 +2006,11 @@ $('newLoad').onclick = () => {
 
   $('setupForm').reset();
 
-  $('loadedTons').value = '';
-
-  $('loadingTicket').value = '';
-
-  $('deliveredTons').value = '';
-
-  $('podReference').value = '';
-
-  $('receiver').value = '';
+  clearActionFields();
 
   $('message').hidden = true;
 
-  if (scannedTag) {
+  if (scannedTag && !invalidTag) {
 
     $('tagInput').value = scannedTag;
 
@@ -1218,9 +2020,17 @@ $('newLoad').onclick = () => {
 
 };
 
+// INITIALISE
+
 render();
 
-setInterval(updateTransit, 1000);
+setInterval(updateMetrics,1000);
+
+if (!storageAvailable) {
+
+  notify('Transaction storage is unavailable.',true);
+
+}
 
 </script>
 
